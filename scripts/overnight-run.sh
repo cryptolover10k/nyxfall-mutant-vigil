@@ -13,8 +13,11 @@ PACE_SECONDS="${PACE_SECONDS:-1500}"
 npm run build
 for i in $(seq 1 "$BATCHES"); do
   echo "[$(date -Is)] batch $i/$BATCHES run $RUN_ID"
+  # First batch starts fresh; later batches resume from checkpoint.
+  RESUME=""
+  if [ -f "runs/$RUN_ID/checkpoint.json" ]; then RESUME="--resume"; fi
   python3 /tmp/nyxfall-env.py node dist/cli/vigil.js crew \
-    --max-mutants 2 --tirion-cap 20 --run-id "$RUN_ID" --resume || true
+    --max-mutants 2 --tirion-cap 20 --run-id "$RUN_ID" $RESUME || true
   if [ "$i" -lt "$BATCHES" ]; then sleep "$PACE_SECONDS"; fi
 done
 echo "[$(date -Is)] overnight vigil finished: runs/$RUN_ID/report.md"
