@@ -1,0 +1,149 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nyxfall Mutant Vigil</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#0a0c10;color:#e6e9ee;font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.topbar{height:56px;border-bottom:1px solid #1e232e;display:flex;align-items:center;gap:14px;padding:0 24px;background:#0d1016}
+.topbar img{width:32px;height:32px;border-radius:8px}
+.wordmark{font-weight:650;letter-spacing:.2px}.wordmark span{color:#8b94a7;font-weight:500}
+.repo{color:#8b94a7;border-left:1px solid #262c38;padding-left:14px;font-size:13px}
+.topbar .right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.badge{font-size:11px;font-weight:600;letter-spacing:.4px;padding:4px 9px;border-radius:6px;border:1px solid #2a303d;color:#9aa3b5}
+.badge.sample{color:#d8b25c;border-color:#4a3d1c;background:#171307}
+.btn{background:#e6e9ee;color:#0a0c10;font-weight:600;font-size:13px;padding:7px 14px;border-radius:8px}
+.layout{display:flex;max-width:1440px;margin:0 auto}
+nav{width:208px;flex:0 0 208px;padding:22px 14px;border-right:1px solid #1a1f29;min-height:calc(100vh - 56px)}
+nav a{display:block;padding:7px 10px;border-radius:7px;color:#9aa3b5;font-size:13.5px;font-weight:500;margin-bottom:2px}
+nav a.on{background:#171c26;color:#fff}
+nav .sec{font-size:11px;letter-spacing:1.2px;color:#5c6577;font-weight:700;margin:20px 10px 8px}
+main{flex:1;padding:28px 32px 40px;min-width:0}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+h1{font-size:22px;font-weight:650;letter-spacing:-.2px}
+.meta{color:#8b94a7;font-size:13px;margin-top:5px}
+.status{display:flex;align-items:center;gap:8px;font-size:13px;color:#c8cedb;border:1px solid #262c38;border-radius:8px;padding:8px 12px;background:#0d1016;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:#2dd4a7}
+.kpis{display:grid;grid-template-columns:1.6fr repeat(4,1fr);border:1px solid #1e232e;border-radius:12px;margin-top:24px;background:#0d1016;overflow:hidden}
+.kpi{padding:18px 20px;border-left:1px solid #1e232e}.kpi:first-child{border-left:none}
+.kpi .label{font-size:11px;letter-spacing:1.1px;color:#7c8598;font-weight:700}
+.kpi .value{font-size:30px;font-weight:650;margin-top:6px;letter-spacing:-.5px}
+.kpi .note{font-size:12.5px;color:#8b94a7;margin-top:3px}
+.bar{height:6px;background:#1e232e;border-radius:3px;margin-top:12px;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;width:68%;background:#2dd4a7;border-radius:3px}
+.bar em{position:absolute;top:-3px;left:41%;width:2px;height:12px;background:#8b94a7}
+.cols{display:grid;grid-template-columns:1fr 320px;gap:20px;margin-top:20px;align-items:start}
+.panel{border:1px solid #1e232e;border-radius:12px;background:#0d1016}
+.panel>header{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;border-bottom:1px solid #1a1f29}
+.panel h2{font-size:14px;font-weight:650}
+.panel header span{font-size:12.5px;color:#7c8598}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;letter-spacing:.9px;color:#667083;font-weight:700;padding:10px 18px;border-bottom:1px solid #1a1f29}
+td{padding:13px 18px;border-bottom:1px solid #151a23;vertical-align:top}
+tr:last-child td{border-bottom:none}
+.file{color:#c8cedb;font-size:12.5px}.impact{color:#9aa3b5}
+.diff{font-size:12.5px;white-space:nowrap}
+.del{background:rgba(248,81,73,.13);color:#ff9d97;padding:1px 5px;border-radius:4px}
+.add{background:rgba(45,212,167,.13);color:#5ee0bd;padding:1px 5px;border-radius:4px}
+.arrow{color:#5c6577;margin:0 5px}
+.chip{display:inline-block;font-size:11px;font-weight:650;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.chip.ok{background:rgba(45,212,167,.12);color:#2dd4a7}
+.chip.warn{background:rgba(216,178,92,.12);color:#d8b25c}
+.chip.run{background:rgba(120,140,255,.13);color:#9db1ff}
+.rail{display:grid;gap:20px}
+.agent{display:flex;gap:12px;padding:13px 18px;border-bottom:1px solid #151a23}
+.agent:last-child{border-bottom:none}
+.initial{width:32px;height:32px;flex:0 0 32px;border-radius:8px;background:#171c26;border:1px solid #262c38;display:grid;place-items:center;font-family:Georgia,serif;font-size:15px;color:#d8b25c}
+.agent b{font-size:13.5px}.agent p{font-size:12.5px;color:#8b94a7}
+.agent .st{margin-left:auto;font-size:11.5px;font-weight:650;color:#2dd4a7;white-space:nowrap;padding-top:3px}
+.agent .st.wait{color:#d8b25c}
+.checks{padding:8px 18px 14px}
+.check{display:flex;gap:10px;padding:8px 0;font-size:13px;color:#c8cedb;border-bottom:1px solid #151a23}
+.check:last-child{border-bottom:none}
+.tick{color:#2dd4a7;font-weight:700}.check span{margin-left:auto;color:#7c8598;font-size:12.5px}
+.log{padding:12px 18px 16px;font-size:12.5px;line-height:1.95;color:#9aa3b5}
+.log time{color:#5c6577;margin-right:10px}.log b{color:#e6e9ee;font-weight:600}
+.report{margin-top:20px;border:1px solid #1e232e;border-radius:12px;background:#f7f5ef;color:#1c1e24;padding:26px 30px}
+.report .kicker{font-size:11px;letter-spacing:1.6px;font-weight:700;color:#8a7a4a}
+.report h2{font-family:Georgia,serif;font-size:23px;font-weight:600;margin:8px 0 12px;letter-spacing:.1px}
+.report p{font-size:15px;line-height:1.7;color:#34373f;max-width:880px}
+.report .actions{margin-top:20px;display:flex;gap:10px}
+.report .btn{background:#11141a;color:#fff;padding:10px 18px}
+.report .btn.ghost{background:transparent;color:#11141a;border:1px solid #c9c4b4}
+.mbrand{display:none}
+@media(max-width:640px){.topbar{padding:0 14px;gap:10px}.wordmark{white-space:nowrap;font-size:14px}.badge.run{display:none}.btn{white-space:nowrap}}@media(max-width:980px){table{min-width:640px}nav{display:none}.cols{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.kpi{border-top:1px solid #1e232e}.repo{display:none}main{padding:20px 16px 32px}.head{flex-direction:column}.tablewrap{overflow-x:auto}}
+</style></head><body>
+<header class="topbar">
+  <img src="nyxfall-logo.png" alt="Nyxfall logo">
+  <div class="wordmark">Nyxfall <span>Mutant Vigil</span></div>
+  <div class="repo mono">cryptolover10k / sample-service</div>
+  <div class="right"><span class="badge sample">SAMPLE DATA</span><span class="badge run">Run #14</span><a class="btn" href="#">Review PR</a></div>
+</header>
+<div class="layout">
+<nav>
+  <a class="on" href="#">Tonight's run</a><a href="#">Mutant queue</a><a href="#">Morning report</a><a href="#">Run history</a>
+  <div class="sec">CREW</div>
+  <a href="#">Agents</a><a href="#">Checkpoints</a><a href="#">Settings</a>
+  <div class="sec">INTEGRATIONS</div>
+  <a href="#">Tirion</a><a href="#">Omega</a><a href="#">SonarQube Cloud</a>
+</nav>
+<main>
+  <div class="head">
+    <div><h1>Tonight's run</h1><div class="meta">Started 23:04 WAT · Omega crew · Tirion test-writing · Checkpoint 12:47 · Resumes from mutant #38 after a crash</div></div>
+    <div class="status"><span class="dot"></span> Running · 38 of 64 mutants judged</div>
+  </div>
+
+  <section class="kpis">
+    <div class="kpi"><div class="label">MUTATION SCORE</div><div class="value">68%</div><div class="bar"><i></i><em></em></div><div class="note">41% at nightfall · coverage 91%</div></div>
+    <div class="kpi"><div class="label">KILLED</div><div class="value">12</div><div class="note">New tests written</div></div>
+    <div class="kpi"><div class="label">QUARANTINED</div><div class="value">3</div><div class="note">Equivalent / unsafe</div></div>
+    <div class="kpi"><div class="label">REJECTED</div><div class="value">2</div><div class="note">Flaky tests refused</div></div>
+    <div class="kpi"><div class="label">SONAR GATE</div><div class="value" style="color:#2dd4a7">Pass</div><div class="note">Main branch</div></div>
+  </section>
+
+  <div class="cols">
+    <section class="panel"><header><h2>Mutant queue</h2><span>Surviving mutants, ranked by risk</span></header>
+    <div class="tablewrap"><table>
+      <tr><th>MUTANT</th><th>CHANGE</th><th>IMPACT</th><th>STATUS</th></tr>
+      <tr><td class="file mono">#41<br>auth.ts:88</td><td class="diff mono"><span class="del">if (!isAdmin)</span><span class="arrow">→</span><span class="add">if (isAdmin)</span></td><td class="impact">Permission check inverted. No test noticed.</td><td><span class="chip ok">Killed · PR ready</span></td></tr>
+      <tr><td class="file mono">#37<br>pricing.ts:42</td><td class="diff mono"><span class="del">total &gt;= 100</span><span class="arrow">→</span><span class="add">total &gt; 100</span></td><td class="impact">Discount boundary at exactly 100 untested.</td><td><span class="chip ok">Killed · PR ready</span></td></tr>
+      <tr><td class="file mono">#52<br>retry.ts:63</td><td class="diff mono"><span class="del">attempts &lt; 3</span><span class="arrow">→</span><span class="add">attempts &lt;= 3</span></td><td class="impact">One extra retry would ship silently.</td><td><span class="chip run">Test being written</span></td></tr>
+      <tr><td class="file mono">#44<br>format.ts:17</td><td class="diff mono"><span class="del">a + b</span><span class="arrow">→</span><span class="add">b + a</span></td><td class="impact">Equivalent mutant. Same behaviour.</td><td><span class="chip warn">Quarantined</span></td></tr>
+    </table></div></section>
+
+    <div class="rail">
+      <section class="panel"><header><h2>Crew</h2><span>Omega</span></header>
+        <div class="agent"><div class="initial">N</div><div><b>Nyx</b><p>Orchestrator · checkpoints</p></div><div class="st">On duty</div></div>
+        <div class="agent"><div class="initial">H</div><div><b>Hecate</b><p>Triage · ranking survivors</p></div><div class="st">Working</div></div>
+        <div class="agent"><div class="initial">M</div><div><b>Morrigan</b><p>Testsmith · via Tirion</p></div><div class="st">Writing test</div></div>
+        <div class="agent"><div class="initial">C</div><div><b>Charon</b><p>Verifier · quality gate</p></div><div class="st wait">Verifying</div></div>
+        <div class="agent"><div class="initial">S</div><div><b>Selene</b><p>Reporter · morning report</p></div><div class="st wait">Drafting</div></div>
+      </section>
+      <section class="panel"><header><h2>Acceptance checks</h2><span>Mutant #41</span></header>
+        <div class="checks">
+          <div class="check"><span class="tick">✓</span> Test fails on mutant <span>required</span></div>
+          <div class="check"><span class="tick">✓</span> Passes on real code <span>3 / 3 runs</span></div>
+          <div class="check"><span class="tick">✓</span> Test files only <span>diff checked</span></div>
+          <div class="check"><span class="tick">✓</span> SonarQube gate <span>passed</span></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="panel" style="margin-top:20px"><header><h2>Run log</h2><span class="mono">runs/2026-12-19.jsonl</span></header>
+    <div class="log mono">
+      <div><time>02:14</time><b>Nyx</b> checkpointed batch 7 — 38/64 mutants judged</div>
+      <div><time>02:16</time><b>Hecate</b> ranked mutant #41 P0 — permission check inverted</div>
+      <div><time>02:19</time><b>Morrigan</b> dispatched Tirion in isolated worktree</div>
+      <div><time>02:24</time><b>Charon</b> accepted — mutant killed, 3/3 on real code, gate passed</div>
+      <div><time>02:31</time><b>Hecate</b> quarantined mutant #44 — equivalent, reason logged</div>
+    </div>
+  </section>
+
+  <section class="report">
+    <div class="kicker">MORNING REPORT · SELENE</div>
+    <h2>The Grimoire of Surviving Mutants</h2>
+    <p>Coverage was 91%, and it was telling the truth about the wrong thing. I broke the code 64 deliberate ways overnight. The existing tests caught 26. I wrote tests that killed 12 more, quarantined 3 that could never matter, and rejected 2 of my own tests for being flaky. One permission check was inverted and no test had noticed. That fix is gated and waiting for review. I merged nothing.</p>
+    <div class="actions"><a class="btn" href="#">Review the PR</a><a class="btn ghost" href="#">Read full report</a></div>
+  </section>
+</main></div></body></html>
