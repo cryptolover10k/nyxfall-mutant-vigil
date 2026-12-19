@@ -1,0 +1,10 @@
+node_modules/
+dist/
+reports/
+runs/*.local
+.env
+coverage/
+.stryker-tmp/
+*.tsbuildinfo
+reports/
+.stryker-tmp/
