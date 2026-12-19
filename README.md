@@ -142,4 +142,4 @@ runs/          spike checkpoints, reports and dashboard feeds
 
 ## License
 
-No license has been chosen yet. Treat the code as all rights reserved until one is added.
+MIT. See [LICENSE](LICENSE).
