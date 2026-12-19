@@ -1,0 +1,235 @@
+{
+  "runId": "spike-2026-12-19",
+  "target": "/home/hatch/workspace/nyxfall-mutant-vigil",
+  "sample": true,
+  "generatedAt": "2026-12-19T13:39:12.265Z",
+  "score": {
+    "before": 0,
+    "after": 0,
+    "improvement": 0
+  },
+  "counts": {
+    "pending": 28,
+    "hunting": 0,
+    "killed": 0,
+    "quarantined": 0,
+    "rejected": 1,
+    "total": 29
+  },
+  "agents": [
+    {
+      "name": "nyx",
+      "role": "Stryker batch",
+      "status": "done",
+      "detail": "29 mutant(s) discovered"
+    },
+    {
+      "name": "hecate",
+      "role": "queue ranking",
+      "status": "done",
+      "detail": "28 pending, 0 hunting"
+    },
+    {
+      "name": "morrigan",
+      "role": "Tirion test author",
+      "status": "done",
+      "detail": "1 hunt(s) started"
+    },
+    {
+      "name": "charon",
+      "role": "verification",
+      "status": "done",
+      "detail": "0 verified kill(s), 1 rejection(s)"
+    },
+    {
+      "name": "selene",
+      "role": "report",
+      "status": "done",
+      "detail": "sonar gate NONE"
+    }
+  ],
+  "queue": [
+    {
+      "id": "src/sample/permissions.ts:26:38:ConditionalExpression",
+      "file": "src/sample/permissions.ts",
+      "line": 26,
+      "mutator": "ConditionalExpression",
+      "score": 160,
+      "rankReason": "sensitive path (auth/permissions) + ConditionalExpression weight 60"
+    },
+    {
+      "id": "src/sample/permissions.ts:26:60:ConditionalExpression",
+      "file": "src/sample/permissions.ts",
+      "line": 26,
+      "mutator": "ConditionalExpression",
+      "score": 160,
+      "rankReason": "sensitive path (auth/permissions) + ConditionalExpression weight 60"
+    },
+    {
+      "id": "src/sample/permissions.ts:25:29:EqualityOperator",
+      "file": "src/sample/permissions.ts",
+      "line": 25,
+      "mutator": "EqualityOperator",
+      "score": 155,
+      "rankReason": "sensitive path (auth/permissions) + EqualityOperator weight 55"
+    },
+    {
+      "id": "src/sample/permissions.ts:26:60:EqualityOperator",
+      "file": "src/sample/permissions.ts",
+      "line": 26,
+      "mutator": "EqualityOperator",
+      "score": 155,
+      "rankReason": "sensitive path (auth/permissions) + EqualityOperator weight 55"
+    },
+    {
+      "id": "src/sample/permissions.ts:26:38:LogicalOperator",
+      "file": "src/sample/permissions.ts",
+      "line": 26,
+      "mutator": "LogicalOperator",
+      "score": 145,
+      "rankReason": "sensitive path (auth/permissions) + LogicalOperator weight 45"
+    },
+    {
+      "id": "src/sample/permissions.ts:23:31:BooleanLiteral",
+      "file": "src/sample/permissions.ts",
+      "line": 23,
+      "mutator": "BooleanLiteral",
+      "score": 125,
+      "rankReason": "sensitive path (auth/permissions) + BooleanLiteral weight 25"
+    },
+    {
+      "id": "src/sample/permissions.ts:23:44:BooleanLiteral",
+      "file": "src/sample/permissions.ts",
+      "line": 23,
+      "mutator": "BooleanLiteral",
+      "score": 125,
+      "rankReason": "sensitive path (auth/permissions) + BooleanLiteral weight 25"
+    },
+    {
+      "id": "src/sample/permissions.ts:25:65:BooleanLiteral",
+      "file": "src/sample/permissions.ts",
+      "line": 25,
+      "mutator": "BooleanLiteral",
+      "score": 125,
+      "rankReason": "sensitive path (auth/permissions) + BooleanLiteral weight 25"
+    },
+    {
+      "id": "src/sample/pricing.ts:28:7:EqualityOperator",
+      "file": "src/sample/pricing.ts",
+      "line": 28,
+      "mutator": "EqualityOperator",
+      "score": 55,
+      "rankReason": "EqualityOperator weight 55"
+    },
+    {
+      "id": "src/sample/pricing.ts:29:7:EqualityOperator",
+      "file": "src/sample/pricing.ts",
+      "line": 29,
+      "mutator": "EqualityOperator",
+      "score": 55,
+      "rankReason": "EqualityOperator weight 55"
+    }
+  ],
+  "log": {
+    "events": 7,
+    "tail": [
+      {
+        "ts": "2026-12-19T13:37:10.996Z",
+        "runId": "spike-2026-12-19",
+        "type": "run.started",
+        "agent": "nyx",
+        "message": "run spike-2026-12-19 against /home/hatch/workspace/nyxfall-mutant-vigil"
+      },
+      {
+        "ts": "2026-12-19T13:38:22.247Z",
+        "runId": "spike-2026-12-19",
+        "type": "agent.message",
+        "agent": "nyx",
+        "message": "Stryker batch: 114 mutant(s), 43 baseline kill(s), 27 surviving, 13 not covered, score 51.8%.",
+        "data": {
+          "score": {
+            "total": 114,
+            "killed": 43,
+            "survived": 27,
+            "noCoverage": 13,
+            "notViable": 31,
+            "viable": 83,
+            "score": 0.5180722891566265
+          },
+          "reportPath": "/home/hatch/workspace/nyxfall-mutant-vigil/reports/mutation/mutation.json",
+          "skipped": 84
+        }
+      },
+      {
+        "ts": "2026-12-19T13:38:22.264Z",
+        "runId": "spike-2026-12-19",
+        "type": "mutant.ranked",
+        "agent": "hecate",
+        "message": "1 mutant(s) scheduled of 29 ranked",
+        "data": {
+          "queue": [
+            {
+              "id": "src/sample/permissions.ts:25:29:ConditionalExpression",
+              "score": 160,
+              "rankReason": "sensitive path (auth/permissions) + ConditionalExpression weight 60"
+            }
+          ]
+        }
+      },
+      {
+        "ts": "2026-12-19T13:38:22.280Z",
+        "runId": "spike-2026-12-19",
+        "type": "mutant.hunting",
+        "mutantId": "src/sample/permissions.ts:25:29:ConditionalExpression",
+        "agent": "morrigan",
+        "message": "hunting src/sample/permissions.ts:25 (ConditionalExpression)",
+        "data": {
+          "score": 160,
+          "rankReason": "sensitive path (auth/permissions) + ConditionalExpression weight 60"
+        }
+      },
+      {
+        "ts": "2026-12-19T13:39:10.408Z",
+        "runId": "spike-2026-12-19",
+        "type": "mutant.rejected",
+        "mutantId": "src/sample/permissions.ts:25:29:ConditionalExpression",
+        "agent": "charon",
+        "message": "Morrigan touched files outside the tests/ allowlist: node_modules",
+        "data": {
+          "evidence": []
+        }
+      },
+      {
+        "ts": "2026-12-19T13:39:12.261Z",
+        "runId": "spike-2026-12-19",
+        "type": "run.finished",
+        "agent": "selene",
+        "message": "0 kill(s), 1 rejection(s), sonar NONE"
+      },
+      {
+        "ts": "2026-12-19T13:39:12.264Z",
+        "runId": "spike-2026-12-19",
+        "type": "report.written",
+        "agent": "selene",
+        "message": "report /home/hatch/workspace/nyxfall-mutant-vigil/runs/spike-2026-12-19/report.md"
+      }
+    ]
+  },
+  "sonar": {
+    "status": "NONE",
+    "conditions": [],
+    "failing": [],
+    "passing": false,
+    "reason": "SonarCloud reports no quality gate result for this project/branch (status NONE), so no pass is claimed",
+    "fetchedAt": "2026-12-19T13:39:10.409Z"
+  },
+  "budget": {
+    "maxMutants": 1,
+    "huntsStarted": 1,
+    "maxRequestsPerHunt": 20
+  },
+  "artifacts": {
+    "checkpoint": "/home/hatch/workspace/nyxfall-mutant-vigil/runs/spike-2026-12-19/checkpoint.json",
+    "report": "/home/hatch/workspace/nyxfall-mutant-vigil/runs/spike-2026-12-19/report.md"
+  }
+}
