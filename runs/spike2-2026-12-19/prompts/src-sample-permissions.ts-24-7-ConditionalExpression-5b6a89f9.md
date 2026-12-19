@@ -1,0 +1,29 @@
+# Morrigan hunt
+
+Run: spike2-2026-12-19
+Repository: /home/hatch/workspace/nyxfall-mutant-vigil
+
+## Target mutant
+
+- File: `src/sample/permissions.ts`
+- Line: 24, column: 7
+- Mutator: ConditionalExpression
+- Stryker id: 11
+- Original: `resource === 'admin'`
+- Replacement: `false`
+
+## Your job
+
+Add exactly ONE new test file under `tests/hunt/` that kills exactly this mutant: the
+test must fail while the replacement text is in place and pass on the original code.
+It should exercise the mutated expression at the line above, not a neighbouring branch.
+
+## Hard rules
+
+- Create one new file, path starting with `tests/hunt/` and ending in `.test.ts`.
+- Do not modify, delete or add anything under `src/`, `tests/` outside your file, or configs.
+- Do not run Stryker, do not run git, do not edit other files to make the test pass.
+- Do not weaken or delete existing tests; they must stay green.
+- Import the code under test with a relative import and assert on behavior, not snapshots.
+
+When the test is written, stop. Charon will apply the mutant and verify the test.
