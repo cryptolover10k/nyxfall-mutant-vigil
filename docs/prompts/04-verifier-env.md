@@ -1,0 +1,3 @@
+Fix a real bug found live 2026-12-19 (run short3-2026-12-19): candidate tests passed mutant+original checks but Charon's full-suite check failed because the verifier inherits the model credential env (FORTYTWO_API_KEY etc.), which breaks tests that assert missing-credential behaviour (tests/agents/crew.test.ts). The same suite is green standalone without those vars.
+
+Fix in src/core/verifier.ts (and src/core/tirion.ts if needed): when spawning vitest, strip FORTYTWO_API_KEY, OPENAI_API_KEY, OMEGA_MODEL_API_KEY, OMEGA_API_KEY, GATEWAY_API_KEY from the child env. Add a unit test proving the runner env excludes them while keeping other vars. Do not change verdict logic. Do not reinstall deps, do not commit. Run npm run typecheck and npm test, report counts.

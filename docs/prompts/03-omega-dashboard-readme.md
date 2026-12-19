@@ -1,0 +1,18 @@
+Chunk 3 (final build chunk) of Nyxfall. Chunks 1-2 + spike fixes committed, 100 tests green, spike killed 1 mutant end-to-end (51.8% -> 53.0%). Do NOT reinstall deps.
+
+VERIFIED Omega 1.5.0 API (from package .d.ts, trust this over memory):
+- import { agent, chatCompletionsModel, createOmega, defineCrew, tool, DurableRunController, DurableRunWorker, FileDurableRunStore } from "@future-agi/omega-core";
+- const model = chatCompletionsModel({id:"fortytwo", model: process.env.NYXFALL_MODEL ?? "qwen/qwen4-35b-a3b", baseUrl: process.env.OPENAI_BASE_URL ?? "https://api.fortytwo.network/v1", apiKey: process.env.FORTYTWO_API_KEY});
+- agent({id,name,instructions,model:model.id,tools:[...],handoffs:[...]}) ; tool({name,description,inputSchema:{field:["string"]},execute:async(input)=>JsonValue})
+- createOmega({providers:[model],agents:[...]}); app.run(agentId,input,{maxHandoffs})
+- defineCrew({app,tasks:[{id,agent,description,expectedOutput,context:[earlierIds]}]}) -> crew.kickoff({}) ; max 32 tasks, no shared resume state.
+- Durable: new DurableRunController({runtime:app.runtime, store:new FileDurableRunStore(path)}); controller.submit(agentSpec,{input},{metadata}); new DurableRunWorker({controller}).runOnce()
+
+BUILD:
+1. src/agents/crew.ts: five Omega agents Nyx/Hecate/Morrigan/Charon/Selene with real tools wrapping existing core (rank_queue, hunt_mutant, verify_mutant, write_report, sonar_gate, checkpoint_status). Export buildCrew(deps) + runCrewBatch(state, deps) that processes ONE batch via defineCrew tasks in order Hecate->Morrigan->Charon->Selene with Nyx orchestrating, persisting checkpoint after each mutant through existing core. Deterministic core remains source of truth; Omega agents call tools, they do not invent verdicts. If no FORTYTWO_API_KEY, export a clear error path (crew requires key) but unit tests must use injected fake deps / stub tool executors without network: test crew construction (5 agents, tool names) and batch logic with fakes.
+2. CLI: `vigil crew [--max-mutants N] [--run-id id]` runs Omega crew batch; plain `vigil run` stays deterministic. Document both.
+3. Dashboard: public/index.html + src/cli/dashboard.ts serving it (node http, no deps) matching docs/ui-mockup-v2.html approved design (flat slate, one teal accent, logo assets/logo.png, KPI strip, mutant table with diff styling, crew list, acceptance checks, run log, paper morning report). Feed from runs/<latest>/latest.json via /api/latest; SAMPLE DATA badge only when no real run exists, else show run id + measured numbers. No emoji, no gradients/glow.
+4. scripts/pull-the-plug.sh + tests/core/pullplug.test.ts (or script test): start vigil run with stub Tirion cmd that sleeps, kill -9 mid-batch, resume same run-id, assert finished mutant not reprocessed (checkpoint/log evidence) and run completes. Make it fast (<60s) with stubs.
+5. README.md evidence-first, solo voice "I built": logo, tagline, what it does, agents table, how to run (install, env, vigil run/crew, dashboard, pull-the-plug), measured spike numbers (51.8% baseline, 27 survived, spike kill 53.0%, 100 tests), tools used honestly (Tirion main build tool with prompt files in docs/prompts/, Omega runtime, SonarQube Cloud gate link https://sonarcloud.io/project/overview?id=cryptolover10k_nyxfall-mutant-vigil, FortyTwo models, Muse assisted with brief/UI/review/proxy), honest limits (sample target, gate NONE until first analysis, 6h run pending), architecture diagram (mermaid), repo map.
+6. .sonarcloud.properties with exclusions dist/reports/.stryker-tmp/runs and sonar.tests=tests.
+Run npm test + typecheck + build, fix green. Do not commit. Summarize with test count.
