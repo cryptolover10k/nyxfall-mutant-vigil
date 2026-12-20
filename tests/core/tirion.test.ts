@@ -124,6 +124,14 @@ describe('parseWorktreeStatus and auditWorktreeChanges', () => {
     expect(audit).toEqual({ allowed: true, testFiles: ['tests/hunt/killed.test.ts'], rejected: [] });
   });
 
+  it('matches ignored entries that carry several trailing slashes', () => {
+    const audit = auditWorktreeChanges(
+      [{ status: '??', path: 'node_modules///' }, { status: '??', path: 'tests/hunt/killed.test.ts' }],
+      { ignore: ['node_modules'] },
+    );
+    expect(audit).toEqual({ allowed: true, testFiles: ['tests/hunt/killed.test.ts'], rejected: [] });
+  });
+
   it('still rejects files written inside an ignored entry', () => {
     const audit = auditWorktreeChanges([{ status: '??', path: 'node_modules/evil/index.js' }], {
       ignore: ['node_modules'],
