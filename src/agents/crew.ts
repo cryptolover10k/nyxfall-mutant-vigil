@@ -41,7 +41,7 @@ import {
   type SonarGate,
 } from '../core/sonar.js';
 import { adoptTestFiles, removeWorktree, runMorrigan } from '../core/tirion.js';
-import { isTerminalVerdict, type AgentName, type Mutant, type RunState, type TerminalVerdict } from '../core/types.js';
+import { isTerminalVerdict, type AgentName, type HuntProgress, type Mutant, type RunState, type TerminalVerdict } from '../core/types.js';
 import { verifyCandidate } from '../core/verifier.js';
 
 export const DEFAULT_CREW_MODEL = 'qwen/qwen4-35b-a3b';
@@ -49,6 +49,8 @@ export const DEFAULT_CREW_BASE_URL = 'https://api.fortytwo.network/v1';
 export const CREW_MODEL_ID = 'fortytwo';
 export const DEFAULT_CREW_MAX_MUTANTS = 5;
 export const DEFAULT_CREW_TIRION_CAP = 25;
+/** Completed hunt attempts one mutant may receive before the core quarantines it. */
+export const DEFAULT_MAX_HUNT_ATTEMPTS = 3;
 export const CREW_MAX_HANDOFFS = 4;
 
 export const CREW_TOOL_NAMES = [
@@ -198,6 +200,8 @@ export interface CrewDeps {
   readonly baseDir?: string;
   readonly maxMutants?: number;
   readonly tirionCap?: number;
+  /** Overrides `DEFAULT_MAX_HUNT_ATTEMPTS`; a capped mutant is quarantined instead of re-hunted. */
+  readonly maxHuntAttempts?: number;
   readonly skipSonar?: boolean;
   readonly env?: NodeJS.ProcessEnv;
   readonly apiKey?: string;
@@ -219,10 +223,26 @@ export interface MutantJournal {
 export type ToolExecutor = (input: JsonObject) => Promise<JsonValue>;
 export type CrewToolbox = Readonly<Record<CrewToolName, ToolExecutor>>;
 
-export interface CrewContext {
+export interface CrewPersistEvent {
+  readonly type: RunLogEventType;
+  readonly agent: AgentName;
+  readonly mutantId?: string;
+  readonly message: string;
+  readonly data?: Readonly<Record<string, unknown>>;
+}
+
+/**
+ * What a tool needs: the mutable checkpoint, the in-memory journal and the writer that mirrors
+ * every hunt step to `checkpoint.json` and `run.jsonl` before the tool returns to the agent.
+ */
+export interface CrewToolContext {
   /** Mutable so the tools always see the checkpoint the batch last wrote. */
   readonly holder: { state: RunState };
   readonly journal: Map<string, MutantJournal>;
+  readonly persist: (event: CrewPersistEvent) => Promise<void>;
+}
+
+export interface CrewContext extends CrewToolContext {
   readonly toolbox: CrewToolbox;
 }
 
@@ -320,7 +340,58 @@ export function resolveToolImpls(deps: CrewDeps): CrewToolImpls {
   };
 }
 
-function journalFor(context: CrewContext, mutantId: string): MutantJournal {
+function findMutant(state: RunState, mutantId: string): Mutant | undefined {
+  return state.mutants.find((candidate) => candidate.id === mutantId);
+}
+
+/** True once a candidate test for this mutant is on disk and can be verified again. */
+function hasWrittenTest(progress: HuntProgress | undefined): boolean {
+  return progress?.huntOk === true && (progress.testFiles?.length ?? 0) > 0;
+}
+
+function huntOutcomeFromProgress(progress: HuntProgress | undefined): HuntOutcome | undefined {
+  if (!progress || progress.step === 'scheduled' || progress.huntOk === undefined) return undefined;
+  return {
+    ok: progress.huntOk,
+    ...(progress.worktree ? { worktree: progress.worktree } : {}),
+    testFiles: [...(progress.testFiles ?? [])],
+    ...(progress.huntReason ? { reason: progress.huntReason } : {}),
+    evidence: [...(progress.evidence ?? [])],
+  };
+}
+
+/** A completed hunt already on disk: calling the hunt impl again would only repeat Tirion. */
+function cachedHunt(progress: HuntProgress | undefined): HuntOutcome | undefined {
+  if (!hasWrittenTest(progress)) return undefined;
+  if (progress?.step === 'scheduled') return undefined;
+  return huntOutcomeFromProgress(progress);
+}
+
+/** A verification already decided on disk: the verdict is final and must not be re-run. */
+function cachedVerify(progress: HuntProgress | undefined): VerifyOutcome | undefined {
+  if (!progress || (progress.step !== 'verified' && progress.step !== 'decided') || !progress.verifyVerdict) return undefined;
+  return {
+    verdict: progress.verifyVerdict,
+    ...(progress.verifyReason ? { reason: progress.verifyReason } : {}),
+    evidence: [...(progress.evidence ?? [])],
+  };
+}
+
+function huntPayload(outcome: HuntOutcome): JsonObject {
+  return {
+    ok: outcome.ok,
+    test_files: [...outcome.testFiles],
+    ...(outcome.reason ? { reason: outcome.reason } : {}),
+  };
+}
+
+function verifyPayload(outcome: VerifyOutcome): JsonObject {
+  const payload: JsonObject = { verdict: outcome.verdict, evidence: [...outcome.evidence] };
+  if (outcome.reason) payload.reason = outcome.reason;
+  return payload;
+}
+
+function journalFor(context: CrewToolContext, mutantId: string): MutantJournal {
   const existing = context.journal.get(mutantId);
   if (existing) return existing;
   const entry: MutantJournal = { mutantId, steps: [] };
@@ -328,14 +399,14 @@ function journalFor(context: CrewContext, mutantId: string): MutantJournal {
   return entry;
 }
 
-function record(context: CrewContext, mutantId: string, step: string): MutantJournal {
+function record(context: CrewToolContext, mutantId: string, step: string): MutantJournal {
   const entry = journalFor(context, mutantId);
   entry.steps.push(step);
   return entry;
 }
 
 /** Builds the six tool executors over one crew context. Pure apart from the journal. */
-export function createToolbox(deps: CrewDeps, context: CrewContext): CrewToolbox {
+export function createToolbox(deps: CrewDeps, context: CrewToolContext): CrewToolbox {
   const impls = resolveToolImpls(deps);
   const current = (): RunState => context.holder.state;
 
@@ -358,17 +429,41 @@ export function createToolbox(deps: CrewDeps, context: CrewContext): CrewToolbox
 
   const hunt: ToolExecutor = async (input) => {
     const mutantId = mutantIdFrom(input);
-    const mutant = current().mutants.find((candidate) => candidate.id === mutantId);
+    const mutant = findMutant(current(), mutantId);
     if (!mutant) return { ok: false, reason: `mutant ${JSON.stringify(mutantId)} is not in this checkpoint` };
+
+    // A test already written for this mutant comes from the checkpoint, never from Tirion again.
+    const resumed = cachedHunt(mutant.hunt);
+    if (resumed) {
+      record(context, mutantId, 'hunt_mutant cached');
+      journalFor(context, mutantId).hunt = resumed;
+      return huntPayload(resumed);
+    }
+
     try {
       const outcome = await impls.hunt({ state: current(), mutant });
       record(context, mutantId, 'hunt_mutant');
       journalFor(context, mutantId).hunt = outcome;
-      return {
-        ok: outcome.ok,
-        test_files: [...outcome.testFiles],
-        ...(outcome.reason ? { reason: outcome.reason } : {}),
+      // Only a completed hunt attempt counts: an interrupted one must not exhaust the cap.
+      const attempts = mutant.attempts + 1;
+      const progress: HuntProgress = {
+        step: outcome.ok ? 'test-written' : 'decided',
+        ...(outcome.worktree ? { worktree: outcome.worktree } : {}),
+        testFiles: [...outcome.testFiles],
+        huntOk: outcome.ok,
+        ...(outcome.reason ? { huntReason: outcome.reason } : {}),
+        evidence: [...outcome.evidence],
+        updatedAt: new Date().toISOString(),
       };
+      context.holder.state = withMutant(current(), mutantId, { hunt: progress, attempts });
+      await context.persist({
+        type: 'checkpoint.saved',
+        agent: 'morrigan',
+        mutantId,
+        message: `hunt step ${progress.step}`,
+        data: { step: progress.step, testFiles: [...outcome.testFiles], attempts },
+      });
+      return huntPayload(outcome);
     } catch (error) {
       const reason = `the hunt failed: ${errorMessage(error)}`;
       record(context, mutantId, 'hunt_mutant failed');
@@ -379,10 +474,19 @@ export function createToolbox(deps: CrewDeps, context: CrewContext): CrewToolbox
 
   const verify: ToolExecutor = async (input) => {
     const mutantId = mutantIdFrom(input);
-    const mutant = current().mutants.find((candidate) => candidate.id === mutantId);
+    const mutant = findMutant(current(), mutantId);
     if (!mutant) return { verdict: 'rejected', reason: `mutant ${JSON.stringify(mutantId)} is not in this checkpoint` };
     const entry = journalFor(context, mutantId);
-    const huntOutcome = entry.hunt;
+
+    // Charon already decided this mutant; the verdict is final and its worktree may be gone.
+    const resumed = cachedVerify(mutant.hunt);
+    if (resumed) {
+      record(context, mutantId, 'verify_mutant cached');
+      entry.verify = resumed;
+      return verifyPayload(resumed);
+    }
+
+    const huntOutcome = entry.hunt ?? huntOutcomeFromProgress(mutant.hunt);
     if (!huntOutcome) {
       const reason = 'verify_mutant ran before hunt_mutant, so there is no candidate test to verify';
       record(context, mutantId, 'verify_mutant refused');
@@ -398,9 +502,23 @@ export function createToolbox(deps: CrewDeps, context: CrewContext): CrewToolbox
       const outcome = await impls.verify({ state: current(), mutant, hunt: huntOutcome });
       record(context, mutantId, 'verify_mutant');
       entry.verify = outcome;
-      const payload: JsonObject = { verdict: outcome.verdict, evidence: [...outcome.evidence] };
-      if (outcome.reason) payload.reason = outcome.reason;
-      return payload;
+      const progress: HuntProgress = {
+        ...(mutant.hunt ?? {}),
+        step: 'verified',
+        verifyVerdict: outcome.verdict,
+        ...(outcome.reason ? { verifyReason: outcome.reason } : {}),
+        evidence: [...outcome.evidence],
+        updatedAt: new Date().toISOString(),
+      };
+      context.holder.state = withMutant(current(), mutantId, { hunt: progress });
+      await context.persist({
+        type: 'checkpoint.saved',
+        agent: 'charon',
+        mutantId,
+        message: `hunt step verified: ${outcome.verdict}`,
+        data: { step: 'verified', verdict: outcome.verdict },
+      });
+      return verifyPayload(outcome);
     } catch (error) {
       const reason = `verification failed: ${errorMessage(error)}`;
       record(context, mutantId, 'verify_mutant failed');
@@ -454,9 +572,9 @@ export function createToolbox(deps: CrewDeps, context: CrewContext): CrewToolbox
 export function createCrewContext(state: RunState, deps: CrewDeps): CrewContext {
   const holder = { state };
   const journal = new Map<string, MutantJournal>();
-  const context: CrewContext = { holder, journal, toolbox: undefined as unknown as CrewToolbox };
-  const toolbox = createToolbox(deps, context);
-  return { holder, journal, toolbox };
+  const persist = (event: CrewPersistEvent): Promise<void> => persistCrewState(deps, holder, event);
+  const toolContext: CrewToolContext = { holder, journal, persist };
+  return { ...toolContext, toolbox: createToolbox(deps, toolContext) };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -674,12 +792,25 @@ function withMutant(state: RunState, mutantId: string, patch: Partial<Mutant>): 
   };
 }
 
-async function persist(
-  context: CrewContext,
+/** The terminal decision closes the hunt progress, so a resume never reopens it. */
+function decidedProgress(previous: HuntProgress | undefined, outcome: CrewMutantOutcome): HuntProgress {
+  const stamp = new Date().toISOString();
+  if (previous) return { ...previous, step: 'decided', updatedAt: stamp };
+  return {
+    step: 'decided',
+    huntOk: false,
+    ...(outcome.reason ? { huntReason: outcome.reason } : {}),
+    evidence: [...outcome.evidence],
+    updatedAt: stamp,
+  };
+}
+
+async function persistCrewState(
   deps: CrewDeps,
-  event: { type: RunLogEventType; agent: AgentName; mutantId?: string; message: string; data?: Readonly<Record<string, unknown>> },
+  holder: { state: RunState },
+  event: CrewPersistEvent,
 ): Promise<void> {
-  const state = context.holder.state;
+  const state = holder.state;
   await saveCheckpoint(state.runId, state, { baseDir: deps.baseDir ?? 'runs' });
   await appendRunLog(state.runId, event, { baseDir: deps.baseDir ?? 'runs' });
 }
@@ -733,29 +864,63 @@ export async function runCrewBatch(state: RunState, deps: CrewDeps): Promise<Cre
   const startState = context.holder.state;
   const ranked = rankMutants(startState.mutants);
   const limit = deps.maxMutants ?? DEFAULT_CREW_MAX_MUTANTS;
-  const candidates = ranked.filter((mutant) => !isTerminalVerdict(mutant.verdict) && !mutant.quarantined).slice(0, limit);
+  const cap = deps.maxHuntAttempts ?? DEFAULT_MAX_HUNT_ATTEMPTS;
+  const open = ranked.filter((mutant) => !isTerminalVerdict(mutant.verdict) && !mutant.quarantined);
+  // Mid-hunt mutants resume first: they already own a worktree or a written candidate test.
+  const resumable = open.filter((mutant) => mutant.hunt?.step === 'test-written' || mutant.hunt?.step === 'verified');
+  const resumableIds = new Set(resumable.map((mutant) => mutant.id));
+  // A completed-attempt cap without cached hunt progress ends the mutant instead of re-hunting it.
+  const exhausted = open.filter((mutant) => !resumableIds.has(mutant.id) && mutant.attempts >= cap);
+  const schedulable = open.filter((mutant) => !resumableIds.has(mutant.id) && mutant.attempts < cap);
+  const candidates = [...resumable, ...schedulable].slice(0, limit);
 
   context.holder.state = {
     ...startState,
     updatedAt: new Date().toISOString(),
     notes: [...startState.notes, `crew batch (${runner.name}): ${candidates.length} mutant(s) of ${ranked.length} ranked`],
   };
-  await persist(context, deps, {
+  await context.persist({
     type: 'agent.message',
     agent: 'nyx',
     message: `crew batch (${runner.name}): ${candidates.length} mutant(s) scheduled of ${ranked.length} ranked`,
     data: { queue: candidates.map((mutant) => ({ id: mutant.id, score: mutant.score })) },
   });
 
+  for (const mutant of exhausted) {
+    const reason = `hunt attempt cap reached (${mutant.attempts}/${cap} completed attempts): quarantined instead of hunting it again`;
+    const progress: HuntProgress = {
+      ...(mutant.hunt ?? {}),
+      step: 'decided',
+      huntReason: reason,
+      updatedAt: new Date().toISOString(),
+    };
+    context.holder.state = withMutant(context.holder.state, mutant.id, {
+      verdict: 'quarantined',
+      agent: 'hecate',
+      reason,
+      hunt: progress,
+    });
+    await context.persist({
+      type: 'mutant.quarantined',
+      agent: 'hecate',
+      mutantId: mutant.id,
+      message: reason,
+      data: { attempts: mutant.attempts, cap },
+    });
+  }
+
   const outcomes: CrewMutantOutcome[] = [];
   for (const candidate of candidates) {
+    const scheduled = findMutant(context.holder.state, candidate.id) ?? candidate;
+    // A resumed mutant keeps its written test; only a fresh hunt starts again at 'scheduled'.
+    const resumed = hasWrittenTest(scheduled.hunt);
     context.holder.state = withMutant(context.holder.state, candidate.id, {
       verdict: 'hunting',
-      attempts: candidate.attempts + 1,
       agent: 'morrigan',
+      ...(resumed ? {} : { hunt: { step: 'scheduled', updatedAt: new Date().toISOString() } }),
     });
     context.journal.delete(candidate.id);
-    await persist(context, deps, {
+    await context.persist({
       type: 'mutant.hunting',
       agent: 'hecate',
       mutantId: candidate.id,
@@ -781,8 +946,9 @@ export async function runCrewBatch(state: RunState, deps: CrewDeps): Promise<Cre
       verdict: outcome.verdict,
       agent: outcome.agent,
       ...(outcome.reason ? { reason: outcome.reason } : {}),
+      hunt: decidedProgress(findMutant(context.holder.state, candidate.id)?.hunt, outcome),
     });
-    await persist(context, deps, {
+    await context.persist({
       type: VERDICT_EVENTS[outcome.verdict],
       agent: outcome.agent,
       mutantId: candidate.id,
