@@ -1,0 +1,293 @@
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T15:04:11+00:00] batch 1/14 run night-2026-12-19
+Nyxfall Mutant Vigil — run night-2026-12-19
+target /home/hatch/workspace/nyxfall-mutant-vigil (sample fixture — not production code)
+score 65.1% → 67.5% (+2.4 points)
+mutants 22: 2 killed (0 baseline, 2 hunted) · 0 quarantined · 0 rejected · 20 pending
+budget: 2 mutant(s) per run, 20 model request(s) per hunt
+sonar gate NONE (not passing) — SonarCloud reports no quality gate result for this project/branch (status NONE), so no pass is claimed
+report /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-19/report.md
+dashboard data /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-19/latest.json
+  src/sample/permissions.ts:23:31:BooleanLiteral: killed by charon
+  src/sample/permissions.ts:23:44:BooleanLiteral: killed by charon
+[2026-12-19T15:35:40+00:00] batch 2/14 run night-2026-12-19
+[2026-12-19T15:51:25+00:00] INTERRUPTION: VM replaced ~16:50 Lagos, run process killed during batch 2; resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T15:51:32+00:00] batch 1/14 run night-2026-12-19
+Nyxfall Mutant Vigil — run night-2026-12-19
+target /home/hatch/workspace/nyxfall-mutant-vigil (sample fixture — not production code)
+score 65.1% → 69.9% (+4.8 points)
+mutants 22: 4 killed (0 baseline, 4 hunted) · 0 quarantined · 0 rejected · 18 pending
+budget: 2 mutant(s) per run, 20 model request(s) per hunt
+sonar gate OK — SonarCloud reports the quality gate as passing
+report /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-19/report.md
+dashboard data /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-19/latest.json
+  src/sample/pricing.ts:28:7:EqualityOperator: killed by charon
+  src/sample/pricing.ts:29:7:EqualityOperator: killed by charon
+[2026-12-19T16:09:21+00:00] INTERRUPTION: VM restarted ~17:07 Lagos, run process killed during pacing after batch 2 (4 mutants killed, score 69.9%); resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T16:09:26+00:00] batch 1/14 run night-2026-12-19
+Nyxfall Mutant Vigil — run night-2026-12-19
+target /home/hatch/workspace/nyxfall-mutant-vigil (sample fixture — not production code)
+score 65.1% → 72.3% (+7.2 points)
+mutants 22: 6 killed (0 baseline, 6 hunted) · 0 quarantined · 0 rejected · 16 pending
+budget: 2 mutant(s) per run, 20 model request(s) per hunt
+sonar gate OK — SonarCloud reports the quality gate as passing
+report /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-19/report.md
+dashboard data /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-19/latest.json
+  src/sample/pricing.ts:30:7:EqualityOperator: killed by charon
+  src/sample/pricing.ts:36:7:EqualityOperator: killed by charon
+[2026-12-19T16:27:19+00:00] INTERRUPTION: VM restarted ~17:20 Lagos, run process killed during pacing after batch that brought total to 6 mutants killed, score 72.3% (16 pending); watchdog resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T16:27:29+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T16:36:50+00:00] INTERRUPTION: VM restarted, run process killed during batch started 17:27 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint); watchdog detected dead process ~17:35 Lagos, restored prereqs and resuming from checkpoint at 17:36 Lagos (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T16:36:57+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T16:45:39+00:00] INTERRUPTION: watchdog found run process dead during batch started 17:36 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint); prereqs were missing and proxy/wrappers were restored, but automated resume was NOT executed because a system execution-risk check flagged the wrapper-test result and requires user approval before running it — gap from ~17:37 Lagos until approval/resume is unhidden
+[2026-12-19T16:56:51+00:00] INTERRUPTION: watchdog found run process dead at 17:56 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; gap since ~17:37 Lagos, prior resume attempt at 17:45 Lagos was not executed pending approval); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T16:57:02+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T17:07:09+00:00] INTERRUPTION: watchdog found run process dead at 18:07 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 17:57 Lagos, /tmp prereqs missing indicating VM restart); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T17:07:24+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T17:17:29+00:00] INTERRUPTION: watchdog found run process dead at 18:17 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 18:07 Lagos, /tmp prereqs missing indicating VM restart); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T17:17:36+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T17:26:32+00:00] INTERRUPTION: watchdog found run process dead at 18:26 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 18:17 Lagos, /tmp prereqs missing indicating VM restart); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T17:26:39+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T17:36:26+00:00] INTERRUPTION: watchdog found run process dead at 18:36 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 18:26 Lagos, /tmp prereqs missing indicating VM restart); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T17:36:39+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T17:46:15+00:00] INTERRUPTION: watchdog found run process dead at 18:45 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 18:36 Lagos, /tmp prereqs missing indicating VM restart; last kill 17:12 Lagos, >90 min without kill-count increase despite resumes); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T17:46:23+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T17:56:24+00:00] INTERRUPTION: watchdog found run process dead at 18:56 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 18:46 Lagos, /tmp prereqs missing indicating VM restart); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T17:56:37+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T18:06:24+00:00] INTERRUPTION: watchdog found run process dead at 19:06 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 18:56 Lagos, /tmp prereqs missing indicating VM restart); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T18:06:32+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T18:16:58+00:00] INTERRUPTION: watchdog found run process dead at 19:16 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 19:06 Lagos, /tmp prereqs missing indicating VM restart; last kill 17:12 Lagos, still >90 min without kill-count increase despite resumes, already reported at 18:45 Lagos check); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T18:17:05+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T18:26:45+00:00] INTERRUPTION: watchdog found run process dead at 19:26 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 19:17 Lagos, /tmp prereqs missing indicating VM restart; last kill 17:12 Lagos, still >90 min without kill-count increase despite resumes, already reported at 18:45 Lagos check); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T18:26:52+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T18:36:38+00:00] INTERRUPTION: watchdog found run process dead at 19:36 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 19:26 Lagos, /tmp prereqs missing indicating VM restart; last kill 17:12 Lagos, still >90 min without kill-count increase despite resumes, already reported at 18:45 Lagos check); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T18:36:45+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T18:47:05+00:00] INTERRUPTION: watchdog found run process dead at 19:47 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 19:36 Lagos, /tmp prereqs missing indicating VM restart; last kill 17:12 Lagos, still >90 min without kill-count increase despite resumes, already reported at 18:45 Lagos check); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T18:47:18+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T18:56:27+00:00] INTERRUPTION: watchdog found run process dead at 19:56 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 19:47 Lagos, /tmp prereqs missing indicating VM restart; last kill 17:12 Lagos, still >90 min without kill-count increase despite resumes, already reported at 18:45 Lagos check); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T18:56:34+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T19:06:31+00:00] INTERRUPTION: watchdog found run process dead at 20:06 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 19:56 Lagos, /tmp prereqs missing indicating VM restart; last kill 17:12 Lagos, still >90 min without kill-count increase despite resumes, already reported at 18:45 Lagos check); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T19:06:39+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T19:16:23+00:00] INTERRUPTION: watchdog found run process dead at 20:15 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 20:06 Lagos, /tmp prereqs missing indicating VM restart; last kill 17:12 Lagos, still >90 min without kill-count increase despite resumes, already reported at 18:45 Lagos check); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T19:16:30+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T19:26:57+00:00] INTERRUPTION: watchdog found run process dead at 20:26 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 20:16 Lagos, /tmp prereqs missing indicating VM restart; last kill 17:12 Lagos, still >90 min without kill-count increase despite resumes, already reported at 18:45 Lagos check); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T19:27:08+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T19:36:42+00:00] INTERRUPTION: watchdog found run process dead at 20:36 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 20:27 Lagos, /tmp prereqs missing indicating VM restart; last kill 17:12 Lagos, still >90 min without kill-count increase despite resumes, already reported at 18:45 Lagos check); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T19:36:54+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T19:46:44+00:00] INTERRUPTION: watchdog found run process dead at 20:45 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 20:36 Lagos, /tmp prereqs missing indicating VM restart; last kill 17:12 Lagos, still >90 min without kill-count increase despite resumes, already reported at 18:45 Lagos check); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T19:46:51+00:00] batch 1/14 run night-2026-12-19
+
+[2026-12-19T19:57:02+00:00] INTERRUPTION: watchdog found run process dead at 20:57 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 20:46 Lagos, /tmp prereqs missing indicating VM restart; last kill 17:12 Lagos, still >90 min without kill-count increase despite resumes, already reported at 18:45 Lagos check); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T19:57:09+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T20:07:05+00:00] INTERRUPTION: watchdog found run process dead at 21:07 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 20:57 Lagos, /tmp prereqs missing indicating VM restart; last kill 17:12 Lagos, still >90 min without kill-count increase despite resumes, already reported at 18:45 Lagos check); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T20:07:16+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T20:16:47+00:00] INTERRUPTION: watchdog found run process dead at 21:16 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 21:07 Lagos, /tmp prereqs missing indicating VM restart; last kill 17:12 Lagos, still >90 min without kill-count increase despite resumes, already reported at 18:45 Lagos check); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T20:16:59+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T20:26:45+00:00] INTERRUPTION: watchdog found run process dead at 21:26 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 21:16 Lagos, /tmp prereqs missing indicating VM restart; last kill 17:12 Lagos, still >90 min without kill-count increase despite resumes, already reported at 18:45 Lagos check); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T20:26:57+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T20:36:39+00:00] INTERRUPTION: watchdog found run process dead at 21:36 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 21:26 Lagos, /tmp prereqs missing indicating VM restart; last kill 17:12 Lagos, still >90 min without kill-count increase despite resumes, already reported at 18:45 Lagos check); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T20:36:46+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T20:46:30+00:00] INTERRUPTION: watchdog found run process dead at 21:46 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 21:36 Lagos, /tmp prereqs missing indicating VM restart; last kill 17:12 Lagos, still >90 min without kill-count increase despite resumes, already reported at 18:45 Lagos check); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T20:46:41+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T20:56:20+00:00] INTERRUPTION: watchdog found run process dead at 21:56 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 21:46 Lagos, /tmp prereqs missing indicating VM restart; last kill 17:12 Lagos, still >90 min without kill-count increase despite resumes, already reported at 18:45 Lagos check); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T20:56:35+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T21:06:28+00:00] INTERRUPTION: watchdog found run process dead at 22:05 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 21:56 Lagos, /tmp prereqs missing indicating VM restart; last kill 17:12 Lagos, still >90 min without kill-count increase despite resumes, already reported at 18:45 Lagos check); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T21:06:35+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T21:16:49+00:00] INTERRUPTION: watchdog found run process dead at 22:16 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 22:06 Lagos, /tmp prereqs missing indicating VM restart; last kill 17:12 Lagos, still >90 min without kill-count increase despite resumes, already reported at 18:45 Lagos check); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T21:17:02+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T21:26:45+00:00] INTERRUPTION: watchdog found run process dead at 22:26 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 22:17 Lagos, /tmp prereqs missing indicating VM restart; last kill 17:12 Lagos, still >90 min without kill-count increase despite resumes, already reported at 18:45 Lagos check); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T21:26:59+00:00] batch 1/14 run night-2026-12-19
+Traceback (most recent call last):
+  File "/tmp/nyxfall-env.py", line 5, in <module>
+    entry = dynamic_credential_entry("custom.fortytwo", "api_key")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/muse/skills/custom-connector-setup/bin/dynamic_credentials.py", line 91, in dynamic_credential_entry
+    raise DynamicCredentialError(
+dynamic_credentials.DynamicCredentialError: missing api_key surrogate for credential custom.fortytwo
+[2026-12-19T21:27:37+00:00] INTERRUPTION: watchdog resume at 22:26 Lagos failed immediately on wrapper entry name (api_key surrogate missing; correct entry is access_token, verified surrogate present without printing it); killed the pacing sleep, fixed /tmp/nyxfall-env.py, and resuming from checkpoint again (6 mutants killed, score 72.3%, 1 hunting/15 pending; decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T21:27:46+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T21:36:28+00:00] INTERRUPTION: watchdog found run process dead at 22:36 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 22:27 Lagos, /tmp prereqs missing indicating VM restart; last kill 17:12 Lagos, still >90 min without kill-count increase despite resumes, already reported at 18:45 Lagos check); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T21:36:36+00:00] batch 1/14 run night-2026-12-19
+
+[2026-12-19T21:46:34+00:00] INTERRUPTION: watchdog found run process dead at 22:46 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 22:36 Lagos, /tmp prereqs missing indicating VM restart; last kill 17:12 Lagos, still >90 min without kill-count increase despite resumes, already reported at 18:45 Lagos check); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T21:46:41+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T21:57:27+00:00] INTERRUPTION: watchdog found run process dead at 22:57 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 22:46 Lagos, /tmp prereqs missing indicating VM restart; last kill 17:12 Lagos, still >90 min without kill-count increase despite resumes, already reported at 18:45 Lagos check); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T21:57:35+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T22:07:17+00:00] INTERRUPTION: watchdog found run process dead at 23:07 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 22:57 Lagos, /tmp prereqs missing indicating VM restart; last kill 17:12 Lagos, still >90 min without kill-count increase despite resumes, already reported at 18:45 Lagos check); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T22:07:24+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T22:17:03+00:00] INTERRUPTION: watchdog found run process dead at 23:17 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 23:07 Lagos, /tmp prereqs missing indicating VM restart; last kill 17:12 Lagos, still >90 min without kill-count increase despite resumes, already reported at 18:45 Lagos check); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T22:17:16+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T22:26:45+00:00] INTERRUPTION: watchdog found run process dead at 23:26 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 23:17 Lagos, /tmp prereqs missing indicating VM restart; last kill 17:12 Lagos, still >90 min without kill-count increase despite resumes, already reported at 18:45 Lagos check); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T22:26:58+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T22:36:30+00:00] INTERRUPTION: watchdog found run process dead at 23:36 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 23:26 Lagos, /tmp prereqs missing indicating VM restart; last kill 17:12 Lagos, still >90 min without kill-count increase despite resumes, already reported at 18:45 Lagos check); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T22:36:37+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T22:46:34+00:00] INTERRUPTION: watchdog found run process dead at 23:46 Lagos (6 mutants killed, score 72.3%, 1 hunting/15 pending in checkpoint; batch started 23:36 Lagos, /tmp prereqs missing indicating VM restart; last kill 17:12 Lagos, still >90 min without kill-count increase despite resumes, already reported at 18:45 Lagos check); prereqs restored (proxy 401 unauthenticated as expected, /tmp wrappers + tirion-home recreated) and resuming from checkpoint (decided mutants not re-hunted)
+
+> nyxfall-mutant-vigil@0.1.0 build
+> tsc -p tsconfig.build.json
+
+[2026-12-19T22:46:41+00:00] batch 1/14 run night-2026-12-19
+[2026-12-19T22:55:13+00:00] PAUSED: Francis chose to pause the Nyxfall loop at 23:55 Lagos Dec 19; watchdog disabled, no run process alive. Checkpoint held at 6 mutants killed, score 72.3%, 1 hunting/15 pending, last kill 17:12 Lagos, 42 interruptions logged. Fix tomorrow: bounded hunt steps with checkpointing instead of a long-lived process. Evidence preserved as-is, gaps not hidden.
