@@ -6,7 +6,9 @@ import {
   CREW_TASK_IDS,
   CREW_TOOL_NAMES,
   CrewKeyError,
+  DEFAULT_MAX_HUNT_ATTEMPTS,
   buildCrew,
+  createCrewContext,
   runCrewBatch,
   type CrewDeps,
   type CrewRunner,
@@ -199,5 +201,227 @@ describe('runCrewBatch', () => {
     const { dir, state, baseDir } = await crewFixture();
     await expect(runCrewBatch(state, { repoDir: dir, baseDir, skipSonar: true, env: {} })).rejects.toBeInstanceOf(CrewKeyError);
     expect(await loadCheckpoint('run-crew', { baseDir })).toBeNull();
+  });
+});
+
+describe('bounded hunt steps', () => {
+  function freshDeps(dir: string, baseDir: string, overrides: Partial<CrewDeps> = {}): CrewDeps {
+    return { repoDir: dir, baseDir, skipSonar: true, env: { FORTYTWO_API_KEY: 'test-key' }, ...overrides };
+  }
+
+  function firstSchedulable(state: RunState): string {
+    const mutantId = schedulable(state, 1)[0];
+    if (!mutantId) throw new Error('fixture has no schedulable mutant');
+    return mutantId;
+  }
+
+  it('resumes a half-hunted mutant from its test-written checkpoint without calling Tirion again', async () => {
+    const { dir, state, baseDir } = await crewFixture();
+    const mutantId = firstSchedulable(state);
+    const worktree = join(dir, 'worktrees', 'hunted');
+
+    let hunts = 0;
+    const huntImpl: CrewToolImpls['hunt'] = async ({ mutant }) => {
+      hunts += 1;
+      return {
+        ok: true,
+        worktree,
+        testFiles: [`tests/hunt/${mutant.mutator}.test.ts`],
+        evidence: ['Morrigan wrote one candidate test'],
+      };
+    };
+
+    // The first batch dies right after the hunt; drive the tool directly, as that kickoff would.
+    const context = createCrewContext(state, freshDeps(dir, baseDir, { impls: { hunt: huntImpl } }));
+    await context.toolbox.hunt_mutant({ mutant_id: mutantId });
+
+    const half = await loadCheckpoint('run-crew', { baseDir });
+    const halfMutant = half?.mutants.find((mutant) => mutant.id === mutantId);
+    expect(hunts).toBe(1);
+    expect(halfMutant?.hunt?.step).toBe('test-written');
+    expect(halfMutant?.hunt?.worktree).toBe(worktree);
+    expect(halfMutant?.attempts).toBe(1);
+    if (!half) throw new Error('the hunt did not write a checkpoint');
+
+    let verifies = 0;
+    const runner: CrewRunner = {
+      name: 'resume',
+      async kickoff({ mutant, tools }) {
+        const verified = (await tools.verify_mutant({ mutant_id: mutant.id })) as { verdict?: string };
+        expect(verified.verdict).toBe('killed');
+        return { taskIds: ['charon-verify'] };
+      },
+    };
+    const result = await runCrewBatch(
+      half,
+      freshDeps(dir, baseDir, {
+        runner,
+        maxMutants: 1,
+        impls: {
+          hunt: async () => {
+            throw new Error('Tirion must not run again for a written test');
+          },
+          verify: async () => {
+            verifies += 1;
+            return { verdict: 'killed', evidence: ['the candidate test failed only with the mutation applied'] };
+          },
+        },
+      }),
+    );
+
+    expect(verifies).toBe(1);
+    expect(result.processed).toEqual([mutantId]);
+    expect(result.outcomes.map((outcome) => outcome.verdict)).toEqual(['killed']);
+    const decided = await loadCheckpoint('run-crew', { baseDir });
+    const stored = decided?.mutants.find((mutant) => mutant.id === mutantId);
+    expect(stored?.verdict).toBe('killed');
+    expect(stored?.attempts).toBe(1);
+    expect(stored?.hunt?.step).toBe('decided');
+    expect(stored?.hunt?.verifyVerdict).toBe('killed');
+  });
+
+  it('decides a verified mutant from the checkpoint without re-running hunt or verify', async () => {
+    const { dir, baseDir } = await crewFixture();
+    const mutant = makeLimitMutant({
+      verdict: 'hunting',
+      attempts: 1,
+      hunt: {
+        step: 'verified',
+        worktree: join(dir, 'worktrees', 'already-removed'),
+        testFiles: ['tests/hunt/ConditionalExpression.test.ts'],
+        huntOk: true,
+        evidence: ['Morrigan wrote one candidate test'],
+        verifyVerdict: 'killed',
+        verifyReason: 'the candidate test failed only with the mutation applied',
+        updatedAt: '2025-01-02T00:00:00.000Z',
+      },
+    });
+    const state = makeState({ runId: 'run-crew', target: dir, mutants: [mutant] });
+
+    let verifies = 0;
+    const runner: CrewRunner = {
+      name: 'cached',
+      async kickoff({ mutant: scheduled, tools }) {
+        const verified = (await tools.verify_mutant({ mutant_id: scheduled.id })) as { verdict?: string; reason?: string };
+        expect(verified.verdict).toBe('killed');
+        expect(verified.reason).toBe('the candidate test failed only with the mutation applied');
+        return { taskIds: ['charon-verify'] };
+      },
+    };
+    const result = await runCrewBatch(
+      state,
+      freshDeps(dir, baseDir, {
+        runner,
+        impls: {
+          hunt: async () => {
+            throw new Error('hunt must not run for a verified mutant');
+          },
+          verify: async () => {
+            verifies += 1;
+            return { verdict: 'rejected', evidence: [] };
+          },
+        },
+      }),
+    );
+
+    expect(verifies).toBe(0);
+    expect(result.processed).toEqual([mutant.id]);
+    expect(result.outcomes.map((outcome) => outcome.verdict)).toEqual(['killed']);
+    const checkpoint = await loadCheckpoint('run-crew', { baseDir });
+    expect(checkpoint?.mutants[0]?.verdict).toBe('killed');
+  });
+
+  it('quarantines a mutant at the attempt cap instead of hunting it again', async () => {
+    const { dir, baseDir } = await crewFixture();
+    const capped = makeLimitMutant({ attempts: DEFAULT_MAX_HUNT_ATTEMPTS });
+    const state = makeState({ runId: 'run-crew', target: dir, mutants: [capped] });
+
+    let hunts = 0;
+    const runner: CrewRunner = {
+      name: 'never',
+      async kickoff() {
+        throw new Error('a capped mutant must not be scheduled');
+      },
+    };
+    const result = await runCrewBatch(
+      state,
+      freshDeps(dir, baseDir, {
+        runner,
+        impls: {
+          hunt: async () => {
+            hunts += 1;
+            return { ok: true, testFiles: ['tests/hunt/late.test.ts'], evidence: [] };
+          },
+        },
+      }),
+    );
+
+    expect(hunts).toBe(0);
+    expect(result.processed).toEqual([]);
+    const checkpoint = await loadCheckpoint('run-crew', { baseDir });
+    const stored = checkpoint?.mutants[0];
+    expect(stored?.verdict).toBe('quarantined');
+    expect(stored?.agent).toBe('hecate');
+    expect(stored?.reason).toContain(String(DEFAULT_MAX_HUNT_ATTEMPTS));
+    expect(stored?.attempts).toBe(DEFAULT_MAX_HUNT_ATTEMPTS);
+    const events = await readRunLog('run-crew', { baseDir });
+    expect(events.filter((event) => event.type === 'mutant.quarantined').map((event) => event.mutantId)).toEqual([capped.id]);
+  });
+
+  it('does not count a hunt that never reached the tool as an attempt', async () => {
+    const { dir, state, baseDir } = await crewFixture();
+    const mutantId = firstSchedulable(state);
+    const runner: CrewRunner = {
+      name: 'dies',
+      async kickoff() {
+        throw new Error('the VM restarted before the hunt tool ran');
+      },
+    };
+    await runCrewBatch(
+      state,
+      freshDeps(dir, baseDir, {
+        runner,
+        maxMutants: 1,
+        impls: {
+          hunt: async () => {
+            throw new Error('the hunt impl must not run');
+          },
+        },
+      }),
+    );
+
+    const checkpoint = await loadCheckpoint('run-crew', { baseDir });
+    const stored = checkpoint?.mutants.find((mutant) => mutant.id === mutantId);
+    expect(stored?.attempts).toBe(0);
+    expect(stored?.hunt?.step).not.toBe('test-written');
+  });
+
+  it('leaves attempts unchanged when the hunt impl itself fails', async () => {
+    const { dir, state, baseDir } = await crewFixture();
+    const mutantId = firstSchedulable(state);
+    const runner: CrewRunner = {
+      name: 'failing-hunt',
+      async kickoff({ mutant, tools }) {
+        await tools.hunt_mutant({ mutant_id: mutant.id });
+        return { taskIds: ['morrigan-hunt'] };
+      },
+    };
+    await runCrewBatch(
+      state,
+      freshDeps(dir, baseDir, {
+        runner,
+        maxMutants: 1,
+        impls: {
+          hunt: async () => {
+            throw new Error('Tirion exited without writing a test');
+          },
+        },
+      }),
+    );
+
+    const checkpoint = await loadCheckpoint('run-crew', { baseDir });
+    const stored = checkpoint?.mutants.find((mutant) => mutant.id === mutantId);
+    expect(stored?.attempts).toBe(0);
+    expect(stored?.hunt?.step).not.toBe('test-written');
   });
 });
