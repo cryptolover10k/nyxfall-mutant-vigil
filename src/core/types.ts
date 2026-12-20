@@ -15,6 +15,26 @@ export function isTerminalVerdict(verdict: Verdict): verdict is TerminalVerdict 
   return (TERMINAL_VERDICTS as readonly string[]).includes(verdict);
 }
 
+/** Ordered milestones of one mutant's hunt, persisted on `Mutant.hunt` after every step. */
+export const HUNT_STEPS = ['scheduled', 'test-written', 'verified', 'decided'] as const;
+export type HuntStep = (typeof HUNT_STEPS)[number];
+
+/**
+ * Crash-safe progress of a single mutant's hunt. Written after every crew step, so a restarted
+ * crew resumes a half-hunted mutant instead of calling Tirion again for the same mutant.
+ */
+export interface HuntProgress {
+  readonly step: HuntStep;
+  readonly worktree?: string;
+  readonly testFiles?: readonly string[];
+  readonly huntOk?: boolean;
+  readonly huntReason?: string;
+  readonly evidence?: readonly string[];
+  readonly verifyVerdict?: 'killed' | 'rejected';
+  readonly verifyReason?: string;
+  readonly updatedAt: string;
+}
+
 /** Bumped whenever the checkpoint shape changes; old checkpoints are rejected. */
 export const CHECKPOINT_VERSION = 1;
 
@@ -45,6 +65,8 @@ export interface Mutant {
   readonly reason?: string;
   /** Source line at the mutation point; feeds the equivalent-mutant heuristics. */
   readonly sourceLine?: string;
+  /** Hunt progress persisted after every crew step; absent until the mutant is scheduled. */
+  readonly hunt?: HuntProgress;
   /** End of the mutated span, when the report carries it; needed to apply the mutation. */
   readonly endLine?: number;
   readonly endColumn?: number;

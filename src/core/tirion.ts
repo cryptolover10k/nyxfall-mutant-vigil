@@ -82,11 +82,43 @@ export interface MorriganResult {
 /** Filesystem- and git-safe directory name for one mutant, stable across runs. */
 export function mutantSlug(mutant: Pick<Mutant, 'id'>): string {
   const digest = createHash('sha1').update(mutant.id).digest('hex').slice(0, 8);
-  const stem = mutant.id
-    .replace(/[^A-Za-z0-9._-]+/g, '-')
-    .replace(/^[-.]+|[-.]+$/g, '')
-    .slice(0, 60);
+  const stem = trimSlugEdges(collapseSlugCharacters(mutant.id)).slice(0, 60);
   return `${stem.length > 0 ? stem : 'mutant'}-${digest}`;
+}
+
+/**
+ * One linear pass: every run of characters outside the slug alphabet collapses into a single dash.
+ * Same output as `/[^A-Za-z0-9._-]+/g` without its super-linear backtracking (typescript:S8786).
+ */
+function collapseSlugCharacters(id: string): string {
+  let slug = '';
+  let inRun = false;
+  for (const char of id) {
+    const allowed =
+      (char >= 'a' && char <= 'z') ||
+      (char >= 'A' && char <= 'Z') ||
+      (char >= '0' && char <= '9') ||
+      char === '.' ||
+      char === '_' ||
+      char === '-';
+    if (allowed) {
+      slug += char;
+      inRun = false;
+    } else if (!inRun) {
+      slug += '-';
+      inRun = true;
+    }
+  }
+  return slug;
+}
+
+/** Trims leading and trailing dashes and dots in one pass, without an edge-anchored regex. */
+function trimSlugEdges(slug: string): string {
+  let start = 0;
+  let end = slug.length;
+  while (start < end && (slug[start] === '-' || slug[start] === '.')) start += 1;
+  while (end > start && (slug[end - 1] === '-' || slug[end - 1] === '.')) end -= 1;
+  return slug.slice(start, end);
 }
 
 /** True for a relative path that is an added or modified test file under `tests/`. */

@@ -212,7 +212,7 @@ export function parseMutationReport(payload: unknown, options: ParseReportOption
   }
   const now = options.now ?? new Date();
   const mutants: Mutant[] = [];
-  for (const file of Object.keys(files).sort()) {
+  for (const file of Object.keys(files).sort((a, b) => a.localeCompare(b))) {
     const entry = files[file];
     if (!entry) continue;
     const source = typeof entry.source === 'string' ? entry.source : '';

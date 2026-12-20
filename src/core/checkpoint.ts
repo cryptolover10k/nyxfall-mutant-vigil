@@ -11,9 +11,12 @@ import { mkdir, open, readdir, readFile, rename, unlink } from 'node:fs/promises
 import { join } from 'node:path';
 import {
   CHECKPOINT_VERSION,
+  HUNT_STEPS,
   VERDICTS,
   isTerminalVerdict,
   type AgentName,
+  type HuntProgress,
+  type HuntStep,
   type Mutant,
   type MutationBaseline,
   type RunState,
@@ -269,6 +272,7 @@ function validateMutant(value: unknown, index: number, file: string): Mutant {
   if (!(VERDICTS as readonly string[]).includes(mutant.verdict)) {
     throw new CheckpointError(`mutant ${mutant.id} in ${file} has unknown verdict ${JSON.stringify(mutant.verdict)}`);
   }
+  const hunt = validateHunt(mutant.hunt);
   return {
     id: mutant.id,
     file: mutant.file,
@@ -285,9 +289,39 @@ function validateMutant(value: unknown, index: number, file: string): Mutant {
     ...(typeof mutant.agent === 'string' ? { agent: mutant.agent as AgentName } : {}),
     ...(typeof mutant.reason === 'string' ? { reason: mutant.reason } : {}),
     ...(typeof mutant.sourceLine === 'string' ? { sourceLine: mutant.sourceLine } : {}),
+    ...(hunt ? { hunt } : {}),
     ...(typeof mutant.endLine === 'number' ? { endLine: mutant.endLine } : {}),
     ...(typeof mutant.endColumn === 'number' ? { endColumn: mutant.endColumn } : {}),
     ...(typeof mutant.strykerId === 'string' ? { strykerId: mutant.strykerId } : {}),
     ...(typeof mutant.strykerStatus === 'string' ? { strykerStatus: mutant.strykerStatus } : {}),
+  };
+}
+
+/**
+ * Hunt progress is additive: a checkpoint whose `hunt` is malformed keeps loading and only loses
+ * that field, so an old or hand-edited run is never rejected over a resume hint.
+ */
+function validateHunt(value: unknown): HuntProgress | undefined {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return undefined;
+  const hunt = value as Partial<HuntProgress>;
+  if (typeof hunt.step !== 'string' || !(HUNT_STEPS as readonly string[]).includes(hunt.step)) return undefined;
+  const testFiles = Array.isArray(hunt.testFiles)
+    ? hunt.testFiles.filter((path): path is string => typeof path === 'string')
+    : undefined;
+  const evidence = Array.isArray(hunt.evidence)
+    ? hunt.evidence.filter((item): item is string => typeof item === 'string')
+    : undefined;
+  return {
+    step: hunt.step as HuntStep,
+    ...(typeof hunt.worktree === 'string' ? { worktree: hunt.worktree } : {}),
+    ...(testFiles ? { testFiles } : {}),
+    ...(typeof hunt.huntOk === 'boolean' ? { huntOk: hunt.huntOk } : {}),
+    ...(typeof hunt.huntReason === 'string' ? { huntReason: hunt.huntReason } : {}),
+    ...(evidence ? { evidence } : {}),
+    ...(hunt.verifyVerdict === 'killed' || hunt.verifyVerdict === 'rejected'
+      ? { verifyVerdict: hunt.verifyVerdict }
+      : {}),
+    ...(typeof hunt.verifyReason === 'string' ? { verifyReason: hunt.verifyReason } : {}),
+    updatedAt: typeof hunt.updatedAt === 'string' ? hunt.updatedAt : '',
   };
 }
