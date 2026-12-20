@@ -1,0 +1,420 @@
+{
+  "runId": "proof-2026-12-20",
+  "target": "/home/hatch/workspace/nyxfall-mutant-vigil",
+  "sample": true,
+  "generatedAt": "2026-12-20T06:51:01.946Z",
+  "score": {
+    "before": 0.7710843373493976,
+    "after": 0.7951807228915663,
+    "improvement": 0.02409638554216864
+  },
+  "counts": {
+    "pending": 14,
+    "hunting": 0,
+    "killed": 2,
+    "quarantined": 0,
+    "rejected": 0,
+    "total": 16
+  },
+  "agents": [
+    {
+      "name": "nyx",
+      "role": "Stryker batch",
+      "status": "done",
+      "detail": "16 mutant(s) discovered"
+    },
+    {
+      "name": "hecate",
+      "role": "queue ranking",
+      "status": "done",
+      "detail": "14 pending, 0 hunting"
+    },
+    {
+      "name": "morrigan",
+      "role": "Tirion test author",
+      "status": "done",
+      "detail": "2 hunt(s) started"
+    },
+    {
+      "name": "charon",
+      "role": "verification",
+      "status": "done",
+      "detail": "2 verified kill(s), 0 rejection(s)"
+    },
+    {
+      "name": "selene",
+      "role": "report",
+      "status": "done",
+      "detail": "sonar gate OK"
+    }
+  ],
+  "queue": [
+    {
+      "id": "src/sample/retry.ts:41:25:EqualityOperator",
+      "file": "src/sample/retry.ts",
+      "line": 41,
+      "mutator": "EqualityOperator",
+      "score": 55,
+      "rankReason": "EqualityOperator weight 55"
+    },
+    {
+      "id": "src/sample/pricing.ts:61:31:LogicalOperator",
+      "file": "src/sample/pricing.ts",
+      "line": 61,
+      "mutator": "LogicalOperator",
+      "score": 45,
+      "rankReason": "LogicalOperator weight 45"
+    },
+    {
+      "id": "src/sample/retry.ts:35:21:LogicalOperator",
+      "file": "src/sample/retry.ts",
+      "line": 35,
+      "mutator": "LogicalOperator",
+      "score": 45,
+      "rankReason": "LogicalOperator weight 45"
+    },
+    {
+      "id": "src/sample/retry.ts:36:20:LogicalOperator",
+      "file": "src/sample/retry.ts",
+      "line": 36,
+      "mutator": "LogicalOperator",
+      "score": 45,
+      "rankReason": "LogicalOperator weight 45"
+    },
+    {
+      "id": "src/sample/retry.ts:46:11:LogicalOperator",
+      "file": "src/sample/retry.ts",
+      "line": 46,
+      "mutator": "LogicalOperator",
+      "score": 45,
+      "rankReason": "LogicalOperator weight 45"
+    },
+    {
+      "id": "src/sample/retry.ts:29:17:ArithmeticOperator",
+      "file": "src/sample/retry.ts",
+      "line": 29,
+      "mutator": "ArithmeticOperator",
+      "score": 30,
+      "rankReason": "ArithmeticOperator weight 30"
+    },
+    {
+      "id": "src/sample/retry.ts:46:43:ArithmeticOperator",
+      "file": "src/sample/retry.ts",
+      "line": 46,
+      "mutator": "ArithmeticOperator",
+      "score": 30,
+      "rankReason": "ArithmeticOperator weight 30"
+    },
+    {
+      "id": "src/sample/retry.ts:19:41:BooleanLiteral",
+      "file": "src/sample/retry.ts",
+      "line": 19,
+      "mutator": "BooleanLiteral",
+      "score": 25,
+      "rankReason": "BooleanLiteral weight 25"
+    },
+    {
+      "id": "src/sample/retry.ts:24:38:BooleanLiteral",
+      "file": "src/sample/retry.ts",
+      "line": 24,
+      "mutator": "BooleanLiteral",
+      "score": 25,
+      "rankReason": "BooleanLiteral weight 25"
+    },
+    {
+      "id": "src/sample/retry.ts:30:10:MethodExpression",
+      "file": "src/sample/retry.ts",
+      "line": 30,
+      "mutator": "MethodExpression",
+      "score": 10,
+      "rankReason": "MethodExpression weight 10"
+    }
+  ],
+  "log": {
+    "events": 18,
+    "tail": [
+      {
+        "ts": "2026-12-20T06:44:53.357Z",
+        "runId": "proof-2026-12-20",
+        "type": "run.started",
+        "agent": "nyx",
+        "message": "run proof-2026-12-20 against /home/hatch/workspace/nyxfall-mutant-vigil"
+      },
+      {
+        "ts": "2026-12-20T06:47:18.836Z",
+        "runId": "proof-2026-12-20",
+        "type": "agent.message",
+        "agent": "nyx",
+        "message": "Stryker batch: 114 mutant(s), 64 baseline kill(s), 15 surviving, 4 not covered, score 77.1%.",
+        "data": {
+          "score": {
+            "total": 114,
+            "killed": 64,
+            "survived": 15,
+            "noCoverage": 4,
+            "notViable": 31,
+            "viable": 83,
+            "score": 0.7710843373493976
+          },
+          "reportPath": "/home/hatch/workspace/nyxfall-mutant-vigil/reports/mutation/mutation.json",
+          "skipped": 98
+        }
+      },
+      {
+        "ts": "2026-12-20T06:47:26.331Z",
+        "runId": "proof-2026-12-20",
+        "type": "agent.message",
+        "agent": "nyx",
+        "message": "crew batch (omega): 1 mutant(s) scheduled of 16 ranked",
+        "data": {
+          "queue": [
+            {
+              "id": "src/sample/pricing.ts:37:7:EqualityOperator",
+              "score": 55
+            }
+          ]
+        }
+      },
+      {
+        "ts": "2026-12-20T06:47:26.346Z",
+        "runId": "proof-2026-12-20",
+        "type": "mutant.hunting",
+        "agent": "hecate",
+        "mutantId": "src/sample/pricing.ts:37:7:EqualityOperator",
+        "message": "crew hunting src/sample/pricing.ts:37 (EqualityOperator)",
+        "data": {
+          "score": 55,
+          "rankReason": "EqualityOperator weight 55"
+        }
+      },
+      {
+        "ts": "2026-12-20T06:48:08.631Z",
+        "runId": "proof-2026-12-20",
+        "type": "checkpoint.saved",
+        "agent": "morrigan",
+        "mutantId": "src/sample/pricing.ts:37:7:EqualityOperator",
+        "message": "hunt step test-written",
+        "data": {
+          "step": "test-written",
+          "testFiles": [
+            "tests/hunt/pricing-discount-boundary-equality.test.ts"
+          ],
+          "attempts": 1
+        }
+      },
+      {
+        "ts": "2026-12-20T06:48:35.426Z",
+        "runId": "proof-2026-12-20",
+        "type": "checkpoint.saved",
+        "agent": "charon",
+        "mutantId": "src/sample/pricing.ts:37:7:EqualityOperator",
+        "message": "hunt step verified: killed",
+        "data": {
+          "step": "verified",
+          "verdict": "killed"
+        }
+      },
+      {
+        "ts": "2026-12-20T06:48:47.359Z",
+        "runId": "proof-2026-12-20",
+        "type": "mutant.killed",
+        "agent": "charon",
+        "mutantId": "src/sample/pricing.ts:37:7:EqualityOperator",
+        "message": "killed",
+        "data": {
+          "evidence": [
+            "mutant run: exit 1",
+            "original run 1/3: exit 0",
+            "original run 2/3: exit 0",
+            "original run 3/3: exit 0",
+            "full suite: exit 0",
+            "Morrigan worktree /home/hatch/workspace/nyxfall-mutant-vigil/runs/proof-2026-12-20/worktrees/src-sample-pricing.ts-37-7-EqualityOperator-79dc2d21",
+            "copied tests/hunt/pricing-discount-boundary-equality.test.ts from the hunt worktree into the main checkout (uncommitted)",
+            "new tests are not committed; review them before committing"
+          ]
+        }
+      },
+      {
+        "ts": "2026-12-20T06:48:48.301Z",
+        "runId": "proof-2026-12-20",
+        "type": "report.written",
+        "agent": "selene",
+        "message": "report /home/hatch/workspace/nyxfall-mutant-vigil/runs/proof-2026-12-20/report.md",
+        "data": {
+          "sonar": "OK"
+        }
+      },
+      {
+        "ts": "2026-12-20T06:48:48.319Z",
+        "runId": "proof-2026-12-20",
+        "type": "run.finished",
+        "agent": "selene",
+        "message": "crew batch: 1 decision(s), 1 mutant(s) processed"
+      },
+      {
+        "ts": "2026-12-20T06:49:18.407Z",
+        "runId": "proof-2026-12-20",
+        "type": "agent.message",
+        "agent": "nyx",
+        "message": "crew batch (omega): 1 mutant(s) scheduled of 16 ranked",
+        "data": {
+          "queue": [
+            {
+              "id": "src/sample/retry.ts:24:7:EqualityOperator",
+              "score": 55
+            }
+          ]
+        }
+      },
+      {
+        "ts": "2026-12-20T06:49:18.433Z",
+        "runId": "proof-2026-12-20",
+        "type": "mutant.hunting",
+        "agent": "hecate",
+        "mutantId": "src/sample/retry.ts:24:7:EqualityOperator",
+        "message": "crew hunting src/sample/retry.ts:24 (EqualityOperator)",
+        "data": {
+          "score": 55,
+          "rankReason": "EqualityOperator weight 55"
+        }
+      },
+      {
+        "ts": "2026-12-20T06:50:03.961Z",
+        "runId": "proof-2026-12-20",
+        "type": "checkpoint.saved",
+        "agent": "morrigan",
+        "mutantId": "src/sample/retry.ts:24:7:EqualityOperator",
+        "message": "hunt step test-written",
+        "data": {
+          "step": "test-written",
+          "testFiles": [
+            "tests/hunt/retry-attempt-ceiling.test.ts"
+          ],
+          "attempts": 1
+        }
+      },
+      {
+        "ts": "2026-12-20T06:50:10.107Z",
+        "runId": "proof-2026-12-20",
+        "type": "agent.message",
+        "agent": "nyx",
+        "message": "crew batch (omega): 1 mutant(s) scheduled of 16 ranked",
+        "data": {
+          "queue": [
+            {
+              "id": "src/sample/retry.ts:24:7:EqualityOperator",
+              "score": 55
+            }
+          ]
+        }
+      },
+      {
+        "ts": "2026-12-20T06:50:10.122Z",
+        "runId": "proof-2026-12-20",
+        "type": "mutant.hunting",
+        "agent": "hecate",
+        "mutantId": "src/sample/retry.ts:24:7:EqualityOperator",
+        "message": "crew hunting src/sample/retry.ts:24 (EqualityOperator)",
+        "data": {
+          "score": 55,
+          "rankReason": "EqualityOperator weight 55"
+        }
+      },
+      {
+        "ts": "2026-12-20T06:50:44.595Z",
+        "runId": "proof-2026-12-20",
+        "type": "checkpoint.saved",
+        "agent": "charon",
+        "mutantId": "src/sample/retry.ts:24:7:EqualityOperator",
+        "message": "hunt step verified: killed",
+        "data": {
+          "step": "verified",
+          "verdict": "killed"
+        }
+      },
+      {
+        "ts": "2026-12-20T06:51:01.199Z",
+        "runId": "proof-2026-12-20",
+        "type": "mutant.killed",
+        "agent": "charon",
+        "mutantId": "src/sample/retry.ts:24:7:EqualityOperator",
+        "message": "killed",
+        "data": {
+          "evidence": [
+            "mutant run: exit 1",
+            "original run 1/3: exit 0",
+            "original run 2/3: exit 0",
+            "original run 3/3: exit 0",
+            "full suite: exit 0",
+            "Morrigan worktree /home/hatch/workspace/nyxfall-mutant-vigil/runs/proof-2026-12-20/worktrees/src-sample-retry.ts-24-7-EqualityOperator-71ddc90c",
+            "copied tests/hunt/retry-attempt-ceiling.test.ts from the hunt worktree into the main checkout (uncommitted)",
+            "new tests are not committed; review them before committing"
+          ]
+        }
+      },
+      {
+        "ts": "2026-12-20T06:51:01.930Z",
+        "runId": "proof-2026-12-20",
+        "type": "report.written",
+        "agent": "selene",
+        "message": "report /home/hatch/workspace/nyxfall-mutant-vigil/runs/proof-2026-12-20/report.md",
+        "data": {
+          "sonar": "OK"
+        }
+      },
+      {
+        "ts": "2026-12-20T06:51:01.945Z",
+        "runId": "proof-2026-12-20",
+        "type": "run.finished",
+        "agent": "selene",
+        "message": "crew batch: 1 decision(s), 1 mutant(s) processed"
+      }
+    ]
+  },
+  "sonar": {
+    "status": "OK",
+    "conditions": [
+      {
+        "metric": "unknown",
+        "operator": "?",
+        "status": "OK",
+        "actualValue": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "unknown",
+        "operator": "?",
+        "status": "OK",
+        "actualValue": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "unknown",
+        "operator": "?",
+        "status": "OK",
+        "actualValue": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "unknown",
+        "operator": "?",
+        "status": "OK",
+        "actualValue": "100.0",
+        "threshold": "100"
+      }
+    ],
+    "failing": [],
+    "passing": true,
+    "reason": "SonarCloud reports the quality gate as passing",
+    "fetchedAt": "2026-12-20T06:51:01.199Z"
+  },
+  "budget": {
+    "maxMutants": 1,
+    "huntsStarted": 2,
+    "maxRequestsPerHunt": 20
+  },
+  "artifacts": {
+    "checkpoint": "/home/hatch/workspace/nyxfall-mutant-vigil/runs/proof-2026-12-20/checkpoint.json",
+    "report": "/home/hatch/workspace/nyxfall-mutant-vigil/runs/proof-2026-12-20/report.md"
+  }
+}
