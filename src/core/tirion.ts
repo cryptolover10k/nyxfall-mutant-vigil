@@ -152,7 +152,9 @@ export function parseWorktreeStatus(output: string): WorktreeChange[] {
 
 /** Trailing slashes come from directory entries (`?? node_modules/`); compare without them. */
 function worktreeEntry(path: string): string {
-  return path.replace(/\/+$/, '');
+  let end = path.length;
+  while (end > 0 && path[end - 1] === '/') end -= 1;
+  return path.slice(0, end);
 }
 
 /**
