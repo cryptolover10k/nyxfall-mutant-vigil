@@ -88,6 +88,58 @@ describe('checkpoint save/load', () => {
     expect(legacyState?.baseline).toBeUndefined();
   });
 
+  it('round-trips hunt progress and drops a malformed hunt instead of the run', async () => {
+    const baseDir = await tempDir();
+    const hunt = {
+      step: 'test-written' as const,
+      worktree: '/tmp/vigil-worktree',
+      testFiles: ['tests/hunt/ConditionalExpression.test.ts'],
+      huntOk: true,
+      evidence: ['Morrigan wrote one candidate test'],
+      updatedAt: '2025-02-02T03:04:05.000Z',
+    };
+    const state = makeState({ runId: 'run-hunt', mutants: [makeMutant({ id: 'm-hunt', hunt })] });
+    await saveCheckpoint('run-hunt', state, { baseDir });
+
+    const loaded = await loadCheckpoint('run-hunt', { baseDir });
+    expect(loaded?.mutants[0]?.hunt).toEqual(hunt);
+
+    await mkdir(join(baseDir, 'run-bad-hunt'), { recursive: true });
+    const malformed = {
+      checkpointVersion: 1,
+      runId: 'run-bad-hunt',
+      startedAt: '',
+      updatedAt: '',
+      target: 'src/sample',
+      sample: true,
+      agents: [],
+      notes: [],
+      mutants: [
+        {
+          id: 'm-bad-hunt',
+          file: 'src/sample/pricing.ts',
+          mutator: 'ConditionalExpression',
+          line: 10,
+          column: 1,
+          original: '>=',
+          replacement: '>',
+          verdict: 'pending',
+          baselineKilled: false,
+          attempts: 1,
+          discoveredAt: '',
+          updatedAt: '',
+          hunt: { step: 'half-hunted', updatedAt: '' },
+        },
+      ],
+    };
+    await writeFile(checkpointPath('run-bad-hunt', baseDir), JSON.stringify(malformed), 'utf8');
+
+    const recovered = await loadCheckpoint('run-bad-hunt', { baseDir });
+    expect(recovered?.mutants[0]?.id).toBe('m-bad-hunt');
+    expect(recovered?.mutants[0]?.attempts).toBe(1);
+    expect(recovered?.mutants[0]?.hunt).toBeUndefined();
+  });
+
   it('returns null for a run that was never checkpointed', async () => {
     const baseDir = await tempDir();
     await expect(loadCheckpoint('missing-run', { baseDir })).resolves.toBeNull();
