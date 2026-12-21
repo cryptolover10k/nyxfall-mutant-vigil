@@ -15,6 +15,8 @@ I built Nyxfall for the WeMakeDevs Night Shift hackathon: a five-agent Omega cre
 
 **Measured on the bundled sample target:** baseline mutation score **51.81%**; after the spike and crew runs **55.4%**; after the Dec 19 night run **72.3%** (6 kills); after the Dec 20 proof run **79.5%**; after the unattended Dec 20 night run **97.6%** (13 kills, 14 bounded steps). The first night run also failed in an instructive way — 42 machine-restart interruptions — and that failure, its root cause, and its fix are documented below with the log intact, not edited away.
 
+**Demo (2:21):** https://youtu.be/Q4l21kmS4Uk — narration is synthetic, captions burned in.
+
 **SonarQube Cloud quality gate: Passed on main** ([project](https://sonarcloud.io/project/overview?id=cryptolover10k_nyxfall-mutant-vigil), API status `OK`, 0 open issues). **185 tests.** Every number in this README re-checks with one no-keys script: `node evidence/verify.mjs`.
 
 ### What only Nyxfall does
