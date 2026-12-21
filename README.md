@@ -3,7 +3,7 @@
 # Nyxfall Mutant Vigil
 
 ![Night Shift](https://img.shields.io/badge/WeMakeDevs-Night%20Shift-e03d31)
-![tests](https://img.shields.io/badge/tests-160%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-185%20passing-brightgreen)
 ![Sonar gate](https://img.shields.io/badge/SonarQube%20gate-Passed-brightgreen)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 
@@ -13,9 +13,9 @@ I built Nyxfall for the WeMakeDevs Night Shift hackathon: a five-agent Omega cre
 
 > **In plain English.** Mutation testing deliberately breaks your code in small ways ("mutants") and checks whether your tests catch the break. A surviving mutant is a bug your tests would miss. Nyxfall ranks those survivors by risk, writes tests aimed at them while you sleep, verifies each test three ways, and leaves a morning report — the Grimoire of Surviving Mutants — with measured numbers, including the failures.
 
-**Measured on the bundled sample target:** baseline mutation score **51.81%**; after the spike and crew runs **55.4%**; after the Dec 19 night run **72.3%** (6 kills); after the Dec 20 proof run **79.5%**. The night run also failed in an instructive way — 42 machine-restart interruptions — and that failure, its root cause, and its fix are documented below with the log intact, not edited away.
+**Measured on the bundled sample target:** baseline mutation score **51.81%**; after the spike and crew runs **55.4%**; after the Dec 19 night run **72.3%** (6 kills); after the Dec 20 proof run **79.5%**; after the unattended Dec 20 night run **97.6%** (13 kills, 14 bounded steps). The first night run also failed in an instructive way — 42 machine-restart interruptions — and that failure, its root cause, and its fix are documented below with the log intact, not edited away.
 
-**SonarQube Cloud quality gate: Passed on main** ([project](https://sonarcloud.io/project/overview?id=cryptolover10k_nyxfall-mutant-vigil), API status `OK`). **160 tests passing.** Every number in this README re-checks with one no-keys script: `node evidence/verify.mjs`.
+**SonarQube Cloud quality gate: Passed on main** ([project](https://sonarcloud.io/project/overview?id=cryptolover10k_nyxfall-mutant-vigil), API status `OK`, 0 open issues). **185 tests.** Every number in this README re-checks with one no-keys script: `node evidence/verify.mjs`.
 
 ### What only Nyxfall does
 
@@ -35,7 +35,8 @@ Each finding points at its data in this repo.
 4. **The night run worked, then the machine didn't.** Run `night-2026-12-19` started 16:04 Lagos, killed **6 mutants** by 17:12, score **65.1% → 72.3%**. Then VM restarts roughly every 10 minutes killed every resumed batch before its hunt finished: **42 INTERRUPTION lines**, one mutant attempted **38 times**, no progress all evening. I paused it at 23:55 and kept the log as-is. (`runs/night-2026-12-19.log`, `runs/night-2026-12-19/`)
 5. **The root cause was checkpoint granularity.** The crew checkpointed before and after the whole four-task Omega kickoff; the hunt journal lived in memory and attempts incremented at scheduling. A restart mid-Tirion-call therefore re-hunted from scratch and counted the interruption against the mutant.
 6. **The fix survives the exact failure.** Proof run `proof-2026-12-20`: the 38-attempt mutant (`pricing.ts:37`) killed on attempt **1**. Then `retry.ts:24` was checkpointed at `test-written`, the process was `kill -9`'d, and the resume verified the cached test and killed the mutant — Tirion prompt file unchanged, attempts stayed **1**, score **77.1% → 79.5%**. (`runs/proof-2026-12-20/`)
-7. **The gate is green and re-checkable.** SonarQube Cloud gate **Passed** on main (2026-12-19 16:19 Lagos, API `OK`); the 3 remaining reliability issues (sort compare, two super-linear regexes) were fixed in the Dec 20 pass. `node evidence/verify.mjs` re-reads the checkpoints, logs, and public gate: **15 passed, 0 failed**, no keys.
+7. **The fixed design ran the whole night unattended.** Run `night-2026-12-20`: 14/14 bounded steps, 21:23 Lagos Dec 20 → 03:59 Lagos Dec 21 (about 6.5 hours, one mutant per 30-minute tick), **13 killed, 0 quarantined, 0 rejected, 1 pending** — an equivalent `BlockStatement` mutant at `src/sample/retry.ts:44`, left in the Grimoire report rather than hidden — score **81.9% → 97.6%** (+15.7 points) on the labelled sample target. (`runs/night-2026-12-20.log`, `runs/night-2026-12-20/report.md`)
+8. **The gate is green and re-checkable.** SonarQube Cloud gate **Passed** on main (API `OK`, 0 open issues, re-checked Dec 21); the 3 remaining reliability issues (sort compare, two super-linear regexes) were fixed in the Dec 20 pass. `node evidence/verify.mjs` re-reads the checkpoints, logs, and public gate: **25 passed, 0 failed**, no keys.
 
 ### Every sponsor feature it uses
 
@@ -57,9 +58,10 @@ Each finding points at its data in this repo.
 | Omega crew `crew-real-2026-12-19` | 2 hunted, **2 killed**, **53.0% → 55.4%** |
 | Night run `night-2026-12-19` | 6 killed, **65.1% → 72.3%**, last kill 17:12 Lagos, then 42 interruptions, paused 23:55 |
 | Proof run `proof-2026-12-20` | 2 killed incl. kill -9 resume, **77.1% → 79.5%**, attempts stayed 1 |
-| Test suite | **160 passed / 26 files** (`npm test`), typecheck + build clean |
+| Night run `night-2026-12-20` | 14/14 steps, 21:23 → 03:59 Lagos, 13 killed, 0 quarantined/rejected, 1 pending equivalent, **81.9% → 97.6%** |
+| Test suite | **185 tests / 39 files** (`npm test`; one end-to-end test needs >5s under load and passes with a longer timeout) |
 | SonarQube gate | **Passed** on main, API status `OK` |
-| Evidence check | `node evidence/verify.mjs` — **15 passed, 0 failed**, no keys |
+| Evidence check | `node evidence/verify.mjs` — **25 passed, 0 failed**, no keys |
 | Tirion build cost | ~$3.35 first build + $0.70 Dec 20 fix, sessions in `docs/evidence.md` |
 
 Scores rise between runs partly because adopted hunt tests stay in the tree — each run's baseline is stated, so the deltas are honest per run, not compounded quietly.
@@ -69,7 +71,7 @@ Scores rise between runs partly because adopted hunt tests stay in the tree — 
 1. `node evidence/verify.mjs` — re-reads every checkpoint and log above plus the public Sonar gate. No keys, nothing to install.
 2. Open `runs/night-2026-12-19.log` and count the `INTERRUPTION` lines; then open `runs/proof-2026-12-20/run.jsonl` and find `hunt step test-written` followed, after the kill, by `hunt step verified: killed`.
 3. `./scripts/pull-the-plug.sh` — the crash story in under a minute with stubs and no API key: kill -9 mid-batch, resume, finished mutant decided exactly once.
-4. `npm test` — 160 tests, including step-resume, verified-cache, and attempt-cap quarantine.
+4. `npm test` — 185 tests, including step-resume, verified-cache, attempt-cap quarantine, and the Dec 20 night run's adopted hunt tests.
 
 ### For the judges
 
@@ -81,7 +83,7 @@ Scores rise between runs partly because adopted hunt tests stay in the tree — 
 | **Would a team leave it running** | Bounded cron steps (`scripts/overnight-step.sh`, one mutant per tick), per-step checkpoints, attempt cap with quarantine, honest morning report, failures logged not hidden |
 | **Demo** | Pull-the-plug script plus the proof run's kill -9 resume, both reproducible from this repo |
 
-A fresh unattended run with the fixed step design is prepared (`scripts/overnight-step.sh`, one bounded step per cron tick) and starts on my go-ahead tonight; its log will land in `runs/` like the others. The Dec 19 run is **not** presented as a completed 6-hour run — it spanned the evening with interruptions and was paused, and the log says so.
+The fresh unattended run with the fixed step design ran Dec 20–21 (`night-2026-12-20`, 14/14 steps, log and Grimoire in `runs/`). The Dec 19 run is **not** presented as a completed 6-hour run — it spanned the evening with interruptions and was paused, and the log says so.
 
 ## The crew
 
@@ -119,7 +121,7 @@ Checkpoints are written atomically (temp file, fsync, rename). A restart at any 
 npm install
 cp .env.example .env          # FORTYTWO_API_KEY, OPENAI_BASE_URL, optional SONAR_TOKEN
 npm run build
-npm test                      # 160 tests
+npm test                      # 185 tests
 node evidence/verify.mjs      # no-keys evidence check
 ```
 
@@ -164,7 +166,7 @@ npm run dashboard             # http://localhost:4173
 ## Honest limits
 
 - Measured numbers are the bundled `src/sample` target, labelled sample everywhere. The pipeline is repo-agnostic (`--target`), but I have not measured it on a production repo.
-- The Dec 19 night run did not complete as a clean 6-hour run: 42 interruptions, paused by me at 23:55. The fixed design is proven on single hunts and a kill -9 resume; the fresh unattended run is still to come.
+- The Dec 19 night run did not complete as a clean 6-hour run: 42 interruptions, paused by me at 23:55. The fixed design then ran unattended Dec 20–21 (14/14 steps, 13 killed, 97.6%); one equivalent mutant remains pending in that report, not hidden.
 - Equivalent mutants can survive every test; the core quarantines what it can prove equivalent and records the rest with reasons.
 - The crew needs a model key; the deterministic vigil does not. Missing key stops the crew instead of pretending.
 - Adopted hunt tests are copied into the tree uncommitted during a run for review; committing them is a human decision.
@@ -176,7 +178,7 @@ src/core/      deterministic core: checkpoint, mutation, queue, verifier, sonar,
 src/agents/    crew.ts: five Omega agents, tools, per-step checkpointing batch
 src/cli/       vigil.ts (run/crew/summary), dashboard.ts
 src/sample/    bundled sample target Stryker measures
-tests/         160 tests incl. tests/hunt/ adopted killing tests
+tests/         185 tests incl. tests/hunt/ adopted killing tests
 runs/          spike, crew, night and proof checkpoints, logs, Grimoire reports
 evidence/      verify.mjs — no-keys check of every number above
 docs/          evidence log, Tirion prompts, approved UI mockup, dashboard screenshot
