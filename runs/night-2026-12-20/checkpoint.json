@@ -1,0 +1,579 @@
+{
+  "checkpointVersion": 1,
+  "runId": "night-2026-12-20",
+  "startedAt": "2026-12-20T20:23:34.354Z",
+  "updatedAt": "2026-12-21T02:59:42.344Z",
+  "target": "/home/hatch/workspace/nyxfall-mutant-vigil",
+  "sample": true,
+  "baseline": {
+    "killed": 68,
+    "viable": 83,
+    "total": 114,
+    "score": 0.8192771084337349
+  },
+  "agents": [
+    "nyx",
+    "hecate",
+    "morrigan",
+    "charon",
+    "selene"
+  ],
+  "mutants": [
+    {
+      "id": "src/sample/pricing.ts:61:31:LogicalOperator",
+      "file": "src/sample/pricing.ts",
+      "mutator": "LogicalOperator",
+      "line": 61,
+      "column": 31,
+      "original": "options.region ?? 'standard'",
+      "replacement": "options.region && 'standard'",
+      "verdict": "killed",
+      "baselineKilled": false,
+      "attempts": 1,
+      "discoveredAt": "2026-12-20T20:23:34.354Z",
+      "updatedAt": "2026-12-20T21:29:37.886Z",
+      "agent": "charon",
+      "sourceLine": "  const tax = taxFor(taxable, options.region ?? 'standard');",
+      "hunt": {
+        "step": "decided",
+        "worktree": "/home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/worktrees/src-sample-pricing.ts-61-31-LogicalOperator-d73cc64c",
+        "testFiles": [
+          "tests/hunt/pricing-region-nullish-fallback.test.ts"
+        ],
+        "huntOk": true,
+        "evidence": [
+          "mutant run: exit 1",
+          "original run 1/3: exit 0",
+          "original run 2/3: exit 0",
+          "original run 3/3: exit 0",
+          "full suite: exit 0",
+          "Morrigan worktree /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/worktrees/src-sample-pricing.ts-61-31-LogicalOperator-d73cc64c",
+          "copied tests/hunt/pricing-region-nullish-fallback.test.ts from the hunt worktree into the main checkout (uncommitted)",
+          "new tests are not committed; review them before committing"
+        ],
+        "verifyVerdict": "killed",
+        "updatedAt": "2026-12-20T21:29:37.886Z"
+      },
+      "endLine": 61,
+      "endColumn": 59,
+      "strykerId": "74",
+      "strykerStatus": "Survived"
+    },
+    {
+      "id": "src/sample/retry.ts:19:41:BooleanLiteral",
+      "file": "src/sample/retry.ts",
+      "mutator": "BooleanLiteral",
+      "line": 19,
+      "column": 41,
+      "original": "true",
+      "replacement": "false",
+      "verdict": "killed",
+      "baselineKilled": false,
+      "attempts": 1,
+      "discoveredAt": "2026-12-20T20:23:34.354Z",
+      "updatedAt": "2026-12-21T00:30:07.592Z",
+      "agent": "charon",
+      "sourceLine": "  if (!(error instanceof Error)) return true;",
+      "hunt": {
+        "step": "decided",
+        "worktree": "/home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/worktrees/src-sample-retry.ts-19-41-BooleanLiteral-20f7065e",
+        "testFiles": [
+          "tests/hunt/retry-non-error-transient.test.ts"
+        ],
+        "huntOk": true,
+        "evidence": [
+          "mutant run: exit 1",
+          "original run 1/3: exit 0",
+          "original run 2/3: exit 0",
+          "original run 3/3: exit 0",
+          "full suite: exit 0",
+          "Morrigan worktree /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/worktrees/src-sample-retry.ts-19-41-BooleanLiteral-20f7065e",
+          "copied tests/hunt/retry-non-error-transient.test.ts from the hunt worktree into the main checkout (uncommitted)",
+          "new tests are not committed; review them before committing"
+        ],
+        "verifyVerdict": "killed",
+        "updatedAt": "2026-12-21T00:30:07.592Z"
+      },
+      "endLine": 19,
+      "endColumn": 45,
+      "strykerId": "82",
+      "strykerStatus": "NoCoverage"
+    },
+    {
+      "id": "src/sample/retry.ts:29:17:ArithmeticOperator",
+      "file": "src/sample/retry.ts",
+      "mutator": "ArithmeticOperator",
+      "line": 29,
+      "column": 17,
+      "original": "baseDelayMs * 2 ** attempt",
+      "replacement": "baseDelayMs / 2 ** attempt",
+      "verdict": "killed",
+      "baselineKilled": false,
+      "attempts": 1,
+      "discoveredAt": "2026-12-20T20:23:34.354Z",
+      "updatedAt": "2026-12-20T23:30:47.130Z",
+      "agent": "charon",
+      "sourceLine": "  const delay = baseDelayMs * 2 ** attempt;",
+      "hunt": {
+        "step": "decided",
+        "worktree": "/home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/worktrees/src-sample-retry.ts-29-17-ArithmeticOperator-91686989",
+        "testFiles": [
+          "tests/hunt/retry-backoff-doubling.test.ts"
+        ],
+        "huntOk": true,
+        "evidence": [
+          "mutant run: exit 1",
+          "original run 1/3: exit 0",
+          "original run 2/3: exit 0",
+          "original run 3/3: exit 0",
+          "full suite: exit 0",
+          "Morrigan worktree /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/worktrees/src-sample-retry.ts-29-17-ArithmeticOperator-91686989",
+          "copied tests/hunt/retry-backoff-doubling.test.ts from the hunt worktree into the main checkout (uncommitted)",
+          "new tests are not committed; review them before committing"
+        ],
+        "verifyVerdict": "killed",
+        "updatedAt": "2026-12-20T23:30:47.130Z"
+      },
+      "endLine": 29,
+      "endColumn": 43,
+      "strykerId": "91",
+      "strykerStatus": "Survived"
+    },
+    {
+      "id": "src/sample/retry.ts:30:10:MethodExpression",
+      "file": "src/sample/retry.ts",
+      "mutator": "MethodExpression",
+      "line": 30,
+      "column": 10,
+      "original": "Math.min(delay, maxDelayMs)",
+      "replacement": "Math.max(delay, maxDelayMs)",
+      "verdict": "killed",
+      "baselineKilled": false,
+      "attempts": 1,
+      "discoveredAt": "2026-12-20T20:23:34.354Z",
+      "updatedAt": "2026-12-21T00:59:54.006Z",
+      "agent": "charon",
+      "sourceLine": "  return Math.min(delay, maxDelayMs);",
+      "hunt": {
+        "step": "decided",
+        "worktree": "/home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/worktrees/src-sample-retry.ts-30-10-MethodExpression-d48e97a0",
+        "testFiles": [
+          "tests/hunt/retry-backoff-cap.test.ts"
+        ],
+        "huntOk": true,
+        "evidence": [
+          "mutant run: exit 1",
+          "original run 1/3: exit 0",
+          "original run 2/3: exit 0",
+          "original run 3/3: exit 0",
+          "full suite: exit 0",
+          "Morrigan worktree /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/worktrees/src-sample-retry.ts-30-10-MethodExpression-d48e97a0",
+          "copied tests/hunt/retry-backoff-cap.test.ts from the hunt worktree into the main checkout (uncommitted)",
+          "new tests are not committed; review them before committing"
+        ],
+        "verifyVerdict": "killed",
+        "updatedAt": "2026-12-21T00:59:54.006Z"
+      },
+      "endLine": 30,
+      "endColumn": 37,
+      "strykerId": "92",
+      "strykerStatus": "Survived"
+    },
+    {
+      "id": "src/sample/retry.ts:35:21:LogicalOperator",
+      "file": "src/sample/retry.ts",
+      "mutator": "LogicalOperator",
+      "line": 35,
+      "column": 21,
+      "original": "options.baseDelayMs ?? BASE_DELAY_MS",
+      "replacement": "options.baseDelayMs && BASE_DELAY_MS",
+      "verdict": "killed",
+      "baselineKilled": false,
+      "attempts": 1,
+      "discoveredAt": "2026-12-20T20:23:34.354Z",
+      "updatedAt": "2026-12-20T21:59:39.886Z",
+      "agent": "charon",
+      "sourceLine": "  const baseDelay = options.baseDelayMs ?? BASE_DELAY_MS;",
+      "hunt": {
+        "step": "decided",
+        "worktree": "/home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/worktrees/src-sample-retry.ts-35-21-LogicalOperator-098a9f4b",
+        "testFiles": [
+          "tests/hunt/retry-custom-base-delay.test.ts"
+        ],
+        "huntOk": true,
+        "evidence": [
+          "mutant run: exit 1",
+          "original run 1/3: exit 0",
+          "original run 2/3: exit 0",
+          "original run 3/3: exit 0",
+          "full suite: exit 0",
+          "Morrigan worktree /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/worktrees/src-sample-retry.ts-35-21-LogicalOperator-098a9f4b",
+          "copied tests/hunt/retry-custom-base-delay.test.ts from the hunt worktree into the main checkout (uncommitted)",
+          "new tests are not committed; review them before committing"
+        ],
+        "verifyVerdict": "killed",
+        "updatedAt": "2026-12-20T21:59:39.886Z"
+      },
+      "endLine": 35,
+      "endColumn": 57,
+      "strykerId": "95",
+      "strykerStatus": "Survived"
+    },
+    {
+      "id": "src/sample/retry.ts:36:20:LogicalOperator",
+      "file": "src/sample/retry.ts",
+      "mutator": "LogicalOperator",
+      "line": 36,
+      "column": 20,
+      "original": "options.maxDelayMs ?? MAX_DELAY_MS",
+      "replacement": "options.maxDelayMs && MAX_DELAY_MS",
+      "verdict": "killed",
+      "baselineKilled": false,
+      "attempts": 1,
+      "discoveredAt": "2026-12-20T20:23:34.354Z",
+      "updatedAt": "2026-12-20T22:31:15.761Z",
+      "agent": "charon",
+      "sourceLine": "  const delayCap = options.maxDelayMs ?? MAX_DELAY_MS;",
+      "hunt": {
+        "step": "decided",
+        "worktree": "/home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/worktrees/src-sample-retry.ts-36-20-LogicalOperator-e0f2735b",
+        "testFiles": [
+          "tests/hunt/retry-max-delay-cap-option.test.ts"
+        ],
+        "huntOk": true,
+        "evidence": [
+          "mutant run: exit 1",
+          "original run 1/3: exit 0",
+          "original run 2/3: exit 0",
+          "original run 3/3: exit 0",
+          "full suite: exit 0",
+          "Morrigan worktree /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/worktrees/src-sample-retry.ts-36-20-LogicalOperator-e0f2735b",
+          "copied tests/hunt/retry-max-delay-cap-option.test.ts from the hunt worktree into the main checkout (uncommitted)",
+          "new tests are not committed; review them before committing"
+        ],
+        "verifyVerdict": "killed",
+        "updatedAt": "2026-12-20T22:31:15.761Z"
+      },
+      "endLine": 36,
+      "endColumn": 54,
+      "strykerId": "96",
+      "strykerStatus": "Survived"
+    },
+    {
+      "id": "src/sample/retry.ts:37:35:ArrowFunction",
+      "file": "src/sample/retry.ts",
+      "mutator": "ArrowFunction",
+      "line": 37,
+      "column": 35,
+      "original": "(ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))",
+      "replacement": "() => undefined",
+      "verdict": "killed",
+      "baselineKilled": false,
+      "attempts": 1,
+      "discoveredAt": "2026-12-20T20:23:34.354Z",
+      "updatedAt": "2026-12-21T01:31:28.540Z",
+      "agent": "charon",
+      "sourceLine": "  const sleep = options.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));",
+      "hunt": {
+        "step": "decided",
+        "worktree": "/home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/worktrees/src-sample-retry.ts-37-35-ArrowFunction-2c043c68",
+        "testFiles": [
+          "tests/hunt/retry-default-sleep-backoff.test.ts"
+        ],
+        "huntOk": true,
+        "evidence": [
+          "mutant run: exit 1",
+          "original run 1/3: exit 0",
+          "original run 2/3: exit 0",
+          "original run 3/3: exit 0",
+          "full suite: exit 0",
+          "Morrigan worktree /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/worktrees/src-sample-retry.ts-37-35-ArrowFunction-2c043c68",
+          "copied tests/hunt/retry-default-sleep-backoff.test.ts from the hunt worktree into the main checkout (uncommitted)",
+          "new tests are not committed; review them before committing"
+        ],
+        "verifyVerdict": "killed",
+        "updatedAt": "2026-12-21T01:31:28.540Z"
+      },
+      "endLine": 37,
+      "endColumn": 106,
+      "strykerId": "98",
+      "strykerStatus": "NoCoverage"
+    },
+    {
+      "id": "src/sample/retry.ts:37:69:ArrowFunction",
+      "file": "src/sample/retry.ts",
+      "mutator": "ArrowFunction",
+      "line": 37,
+      "column": 69,
+      "original": "(resolve) => setTimeout(resolve, ms)",
+      "replacement": "() => undefined",
+      "verdict": "killed",
+      "baselineKilled": false,
+      "attempts": 1,
+      "discoveredAt": "2026-12-20T20:23:34.354Z",
+      "updatedAt": "2026-12-21T02:00:50.484Z",
+      "agent": "charon",
+      "sourceLine": "  const sleep = options.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));",
+      "hunt": {
+        "step": "decided",
+        "worktree": "/home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/worktrees/src-sample-retry.ts-37-69-ArrowFunction-79e0a04e",
+        "testFiles": [
+          "tests/hunt/retry-default-sleep-timer.test.ts"
+        ],
+        "huntOk": true,
+        "evidence": [
+          "mutant run: exit 1",
+          "original run 1/3: exit 0",
+          "original run 2/3: exit 0",
+          "original run 3/3: exit 0",
+          "full suite: exit 0",
+          "Morrigan worktree /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/worktrees/src-sample-retry.ts-37-69-ArrowFunction-79e0a04e",
+          "copied tests/hunt/retry-default-sleep-timer.test.ts from the hunt worktree into the main checkout (uncommitted)",
+          "new tests are not committed; review them before committing"
+        ],
+        "verifyVerdict": "killed",
+        "updatedAt": "2026-12-21T02:00:50.484Z"
+      },
+      "endLine": 37,
+      "endColumn": 105,
+      "strykerId": "99",
+      "strykerStatus": "NoCoverage"
+    },
+    {
+      "id": "src/sample/retry.ts:41:25:EqualityOperator",
+      "file": "src/sample/retry.ts",
+      "mutator": "EqualityOperator",
+      "line": 41,
+      "column": 25,
+      "original": "attempt < maxAttempts",
+      "replacement": "attempt <= maxAttempts",
+      "verdict": "killed",
+      "baselineKilled": false,
+      "attempts": 1,
+      "discoveredAt": "2026-12-20T20:23:34.354Z",
+      "updatedAt": "2026-12-20T21:00:44.352Z",
+      "agent": "charon",
+      "sourceLine": "  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {",
+      "hunt": {
+        "step": "decided",
+        "worktree": "/home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/worktrees/src-sample-retry.ts-41-25-EqualityOperator-6dc1a0b9",
+        "testFiles": [
+          "tests/hunt/retry-zero-attempts-guard.test.ts"
+        ],
+        "huntOk": true,
+        "evidence": [
+          "mutant run: exit 1",
+          "original run 1/3: exit 0",
+          "original run 2/3: exit 0",
+          "original run 3/3: exit 0",
+          "full suite: exit 0",
+          "Morrigan worktree /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/worktrees/src-sample-retry.ts-41-25-EqualityOperator-6dc1a0b9",
+          "copied tests/hunt/retry-zero-attempts-guard.test.ts from the hunt worktree into the main checkout (uncommitted)",
+          "new tests are not committed; review them before committing"
+        ],
+        "verifyVerdict": "killed",
+        "updatedAt": "2026-12-20T21:00:44.352Z"
+      },
+      "endLine": 41,
+      "endColumn": 46,
+      "strykerId": "102",
+      "strykerStatus": "Survived"
+    },
+    {
+      "id": "src/sample/retry.ts:41:48:AssignmentOperator",
+      "file": "src/sample/retry.ts",
+      "mutator": "AssignmentOperator",
+      "line": 41,
+      "column": 48,
+      "original": "attempt += 1",
+      "replacement": "attempt -= 1",
+      "verdict": "killed",
+      "baselineKilled": false,
+      "attempts": 1,
+      "discoveredAt": "2026-12-20T20:23:34.354Z",
+      "updatedAt": "2026-12-21T02:31:50.246Z",
+      "agent": "charon",
+      "sourceLine": "  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {",
+      "hunt": {
+        "step": "decided",
+        "worktree": "/home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/worktrees/src-sample-retry.ts-41-48-AssignmentOperator-3274af48",
+        "testFiles": [
+          "tests/hunt/retry-loop-attempt-counter.test.ts"
+        ],
+        "huntOk": true,
+        "evidence": [
+          "mutant run: exit 1",
+          "original run 1/3: exit 0",
+          "original run 2/3: exit 0",
+          "original run 3/3: exit 0",
+          "full suite: exit 0",
+          "Morrigan worktree /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/worktrees/src-sample-retry.ts-41-48-AssignmentOperator-3274af48",
+          "copied tests/hunt/retry-loop-attempt-counter.test.ts from the hunt worktree into the main checkout (uncommitted)",
+          "new tests are not committed; review them before committing"
+        ],
+        "verifyVerdict": "killed",
+        "updatedAt": "2026-12-21T02:31:50.246Z"
+      },
+      "endLine": 41,
+      "endColumn": 60,
+      "strykerId": "104",
+      "strykerStatus": "Survived"
+    },
+    {
+      "id": "src/sample/retry.ts:44:21:BlockStatement",
+      "file": "src/sample/retry.ts",
+      "mutator": "BlockStatement",
+      "line": 44,
+      "column": 21,
+      "original": "{\n      lastError = error;\n      if (!inspect(error) || !shouldRetry(attempt + 1, error, maxAttempts)) break;\n      await sleep(backoffMs(attempt, baseDelay, delayCap));\n    }",
+      "replacement": "{}",
+      "verdict": "pending",
+      "baselineKilled": false,
+      "attempts": 0,
+      "discoveredAt": "2026-12-20T20:23:34.354Z",
+      "updatedAt": "2026-12-20T20:23:34.354Z",
+      "sourceLine": "    } catch (error) {",
+      "endLine": 48,
+      "endColumn": 6,
+      "strykerId": "107",
+      "strykerStatus": "Survived"
+    },
+    {
+      "id": "src/sample/retry.ts:46:11:ConditionalExpression",
+      "file": "src/sample/retry.ts",
+      "mutator": "ConditionalExpression",
+      "line": 46,
+      "column": 11,
+      "original": "!inspect(error) || !shouldRetry(attempt + 1, error, maxAttempts)",
+      "replacement": "false",
+      "verdict": "killed",
+      "baselineKilled": false,
+      "attempts": 1,
+      "discoveredAt": "2026-12-20T20:23:34.354Z",
+      "updatedAt": "2026-12-20T20:28:25.601Z",
+      "agent": "charon",
+      "sourceLine": "      if (!inspect(error) || !shouldRetry(attempt + 1, error, maxAttempts)) break;",
+      "hunt": {
+        "step": "decided",
+        "worktree": "/home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/worktrees/src-sample-retry.ts-46-11-ConditionalExpression-9ed11d13",
+        "testFiles": [
+          "tests/hunt/retry-fatal-error-early-exit.test.ts"
+        ],
+        "huntOk": true,
+        "evidence": [
+          "mutant run: exit 1",
+          "original run 1/3: exit 0",
+          "original run 2/3: exit 0",
+          "original run 3/3: exit 0",
+          "full suite: exit 0",
+          "Morrigan worktree /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/worktrees/src-sample-retry.ts-46-11-ConditionalExpression-9ed11d13",
+          "copied tests/hunt/retry-fatal-error-early-exit.test.ts from the hunt worktree into the main checkout (uncommitted)",
+          "new tests are not committed; review them before committing"
+        ],
+        "verifyVerdict": "killed",
+        "updatedAt": "2026-12-20T20:28:25.601Z"
+      },
+      "endLine": 46,
+      "endColumn": 75,
+      "strykerId": "109",
+      "strykerStatus": "Survived"
+    },
+    {
+      "id": "src/sample/retry.ts:46:11:LogicalOperator",
+      "file": "src/sample/retry.ts",
+      "mutator": "LogicalOperator",
+      "line": 46,
+      "column": 11,
+      "original": "!inspect(error) || !shouldRetry(attempt + 1, error, maxAttempts)",
+      "replacement": "!inspect(error) && !shouldRetry(attempt + 1, error, maxAttempts)",
+      "verdict": "killed",
+      "baselineKilled": false,
+      "attempts": 1,
+      "discoveredAt": "2026-12-20T20:23:34.354Z",
+      "updatedAt": "2026-12-20T23:01:54.099Z",
+      "agent": "charon",
+      "sourceLine": "      if (!inspect(error) || !shouldRetry(attempt + 1, error, maxAttempts)) break;",
+      "hunt": {
+        "step": "decided",
+        "worktree": "/home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/worktrees/src-sample-retry.ts-46-11-LogicalOperator-bdaaecda",
+        "testFiles": [
+          "tests/hunt/retry-retryable-guard.test.ts"
+        ],
+        "huntOk": true,
+        "evidence": [
+          "mutant run: exit 1",
+          "original run 1/3: exit 0",
+          "original run 2/3: exit 0",
+          "original run 3/3: exit 0",
+          "full suite: exit 0",
+          "Morrigan worktree /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/worktrees/src-sample-retry.ts-46-11-LogicalOperator-bdaaecda",
+          "copied tests/hunt/retry-retryable-guard.test.ts from the hunt worktree into the main checkout (uncommitted)",
+          "new tests are not committed; review them before committing"
+        ],
+        "verifyVerdict": "killed",
+        "updatedAt": "2026-12-20T23:01:54.099Z"
+      },
+      "endLine": 46,
+      "endColumn": 75,
+      "strykerId": "110",
+      "strykerStatus": "Survived"
+    },
+    {
+      "id": "src/sample/retry.ts:46:43:ArithmeticOperator",
+      "file": "src/sample/retry.ts",
+      "mutator": "ArithmeticOperator",
+      "line": 46,
+      "column": 43,
+      "original": "attempt + 1",
+      "replacement": "attempt - 1",
+      "verdict": "killed",
+      "baselineKilled": false,
+      "attempts": 1,
+      "discoveredAt": "2026-12-20T20:23:34.354Z",
+      "updatedAt": "2026-12-21T00:00:58.597Z",
+      "agent": "charon",
+      "sourceLine": "      if (!inspect(error) || !shouldRetry(attempt + 1, error, maxAttempts)) break;",
+      "hunt": {
+        "step": "decided",
+        "worktree": "/home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/worktrees/src-sample-retry.ts-46-43-ArithmeticOperator-78d9c339",
+        "testFiles": [
+          "tests/hunt/retry-attempt-increment.test.ts"
+        ],
+        "huntOk": true,
+        "evidence": [
+          "mutant run: exit 1",
+          "original run 1/3: exit 0",
+          "original run 2/3: exit 0",
+          "original run 3/3: exit 0",
+          "full suite: exit 0",
+          "Morrigan worktree /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/worktrees/src-sample-retry.ts-46-43-ArithmeticOperator-78d9c339",
+          "copied tests/hunt/retry-attempt-increment.test.ts from the hunt worktree into the main checkout (uncommitted)",
+          "new tests are not committed; review them before committing"
+        ],
+        "verifyVerdict": "killed",
+        "updatedAt": "2026-12-21T00:00:58.597Z"
+      },
+      "endLine": 46,
+      "endColumn": 54,
+      "strykerId": "113",
+      "strykerStatus": "Survived"
+    }
+  ],
+  "notes": [
+    "Stryker batch: 114 mutant(s), 68 baseline kill(s), 12 surviving, 3 not covered, score 81.9%.",
+    "crew batch (omega): 1 mutant(s) of 14 ranked",
+    "crew batch (omega): 1 mutant(s) of 14 ranked",
+    "crew batch (omega): 1 mutant(s) of 14 ranked",
+    "crew batch (omega): 1 mutant(s) of 14 ranked",
+    "crew batch (omega): 1 mutant(s) of 14 ranked",
+    "crew batch (omega): 1 mutant(s) of 14 ranked",
+    "crew batch (omega): 1 mutant(s) of 14 ranked",
+    "crew batch (omega): 1 mutant(s) of 14 ranked",
+    "crew batch (omega): 1 mutant(s) of 14 ranked",
+    "crew batch (omega): 1 mutant(s) of 14 ranked",
+    "crew batch (omega): 1 mutant(s) of 14 ranked",
+    "crew batch (omega): 1 mutant(s) of 14 ranked",
+    "crew batch (omega): 1 mutant(s) of 14 ranked",
+    "crew batch (omega): 0 mutant(s) of 14 ranked"
+  ]
+}

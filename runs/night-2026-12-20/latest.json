@@ -1,0 +1,365 @@
+{
+  "runId": "night-2026-12-20",
+  "target": "/home/hatch/workspace/nyxfall-mutant-vigil",
+  "sample": true,
+  "generatedAt": "2026-12-21T02:59:42.365Z",
+  "score": {
+    "before": 0.8192771084337349,
+    "after": 0.9759036144578314,
+    "improvement": 0.15662650602409645
+  },
+  "counts": {
+    "pending": 1,
+    "hunting": 0,
+    "killed": 13,
+    "quarantined": 0,
+    "rejected": 0,
+    "total": 14
+  },
+  "agents": [
+    {
+      "name": "nyx",
+      "role": "Stryker batch",
+      "status": "done",
+      "detail": "14 mutant(s) discovered"
+    },
+    {
+      "name": "hecate",
+      "role": "queue ranking",
+      "status": "done",
+      "detail": "1 pending, 0 hunting"
+    },
+    {
+      "name": "morrigan",
+      "role": "Tirion test author",
+      "status": "done",
+      "detail": "13 hunt(s) started"
+    },
+    {
+      "name": "charon",
+      "role": "verification",
+      "status": "done",
+      "detail": "13 verified kill(s), 0 rejection(s)"
+    },
+    {
+      "name": "selene",
+      "role": "report",
+      "status": "done",
+      "detail": "sonar gate OK"
+    }
+  ],
+  "queue": [
+    {
+      "id": "src/sample/retry.ts:44:21:BlockStatement",
+      "file": "src/sample/retry.ts",
+      "line": 44,
+      "mutator": "BlockStatement",
+      "score": 0,
+      "rankReason": "BlockStatement removal leaves the same observable behavior in this target (equivalent-mutant heuristic)"
+    }
+  ],
+  "log": {
+    "events": 96,
+    "tail": [
+      {
+        "ts": "2026-12-21T01:31:28.557Z",
+        "runId": "night-2026-12-20",
+        "type": "mutant.killed",
+        "agent": "charon",
+        "mutantId": "src/sample/retry.ts:37:35:ArrowFunction",
+        "message": "killed",
+        "data": {
+          "evidence": [
+            "mutant run: exit 1",
+            "original run 1/3: exit 0",
+            "original run 2/3: exit 0",
+            "original run 3/3: exit 0",
+            "full suite: exit 0",
+            "Morrigan worktree /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/worktrees/src-sample-retry.ts-37-35-ArrowFunction-2c043c68",
+            "copied tests/hunt/retry-default-sleep-backoff.test.ts from the hunt worktree into the main checkout (uncommitted)",
+            "new tests are not committed; review them before committing"
+          ]
+        }
+      },
+      {
+        "ts": "2026-12-21T01:31:29.184Z",
+        "runId": "night-2026-12-20",
+        "type": "report.written",
+        "agent": "selene",
+        "message": "report /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/report.md",
+        "data": {
+          "sonar": "OK"
+        }
+      },
+      {
+        "ts": "2026-12-21T01:31:29.200Z",
+        "runId": "night-2026-12-20",
+        "type": "run.finished",
+        "agent": "selene",
+        "message": "crew batch: 1 decision(s), 1 mutant(s) processed"
+      },
+      {
+        "ts": "2026-12-21T01:58:15.082Z",
+        "runId": "night-2026-12-20",
+        "type": "agent.message",
+        "agent": "nyx",
+        "message": "crew batch (omega): 1 mutant(s) scheduled of 14 ranked",
+        "data": {
+          "queue": [
+            {
+              "id": "src/sample/retry.ts:37:69:ArrowFunction",
+              "score": 10
+            }
+          ]
+        }
+      },
+      {
+        "ts": "2026-12-21T01:58:15.106Z",
+        "runId": "night-2026-12-20",
+        "type": "mutant.hunting",
+        "agent": "hecate",
+        "mutantId": "src/sample/retry.ts:37:69:ArrowFunction",
+        "message": "crew hunting src/sample/retry.ts:37 (ArrowFunction)",
+        "data": {
+          "score": 10,
+          "rankReason": "ArrowFunction weight 10"
+        }
+      },
+      {
+        "ts": "2026-12-21T02:00:08.697Z",
+        "runId": "night-2026-12-20",
+        "type": "checkpoint.saved",
+        "agent": "morrigan",
+        "mutantId": "src/sample/retry.ts:37:69:ArrowFunction",
+        "message": "hunt step test-written",
+        "data": {
+          "step": "test-written",
+          "testFiles": [
+            "tests/hunt/retry-default-sleep-timer.test.ts"
+          ],
+          "attempts": 1
+        }
+      },
+      {
+        "ts": "2026-12-21T02:00:37.325Z",
+        "runId": "night-2026-12-20",
+        "type": "checkpoint.saved",
+        "agent": "charon",
+        "mutantId": "src/sample/retry.ts:37:69:ArrowFunction",
+        "message": "hunt step verified: killed",
+        "data": {
+          "step": "verified",
+          "verdict": "killed"
+        }
+      },
+      {
+        "ts": "2026-12-21T02:00:50.504Z",
+        "runId": "night-2026-12-20",
+        "type": "mutant.killed",
+        "agent": "charon",
+        "mutantId": "src/sample/retry.ts:37:69:ArrowFunction",
+        "message": "killed",
+        "data": {
+          "evidence": [
+            "mutant run: exit 1",
+            "original run 1/3: exit 0",
+            "original run 2/3: exit 0",
+            "original run 3/3: exit 0",
+            "full suite: exit 0",
+            "Morrigan worktree /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/worktrees/src-sample-retry.ts-37-69-ArrowFunction-79e0a04e",
+            "copied tests/hunt/retry-default-sleep-timer.test.ts from the hunt worktree into the main checkout (uncommitted)",
+            "new tests are not committed; review them before committing"
+          ]
+        }
+      },
+      {
+        "ts": "2026-12-21T02:00:51.113Z",
+        "runId": "night-2026-12-20",
+        "type": "report.written",
+        "agent": "selene",
+        "message": "report /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/report.md",
+        "data": {
+          "sonar": "OK"
+        }
+      },
+      {
+        "ts": "2026-12-21T02:00:51.133Z",
+        "runId": "night-2026-12-20",
+        "type": "run.finished",
+        "agent": "selene",
+        "message": "crew batch: 1 decision(s), 1 mutant(s) processed"
+      },
+      {
+        "ts": "2026-12-21T02:29:50.055Z",
+        "runId": "night-2026-12-20",
+        "type": "agent.message",
+        "agent": "nyx",
+        "message": "crew batch (omega): 1 mutant(s) scheduled of 14 ranked",
+        "data": {
+          "queue": [
+            {
+              "id": "src/sample/retry.ts:41:48:AssignmentOperator",
+              "score": 10
+            }
+          ]
+        }
+      },
+      {
+        "ts": "2026-12-21T02:29:50.080Z",
+        "runId": "night-2026-12-20",
+        "type": "mutant.hunting",
+        "agent": "hecate",
+        "mutantId": "src/sample/retry.ts:41:48:AssignmentOperator",
+        "message": "crew hunting src/sample/retry.ts:41 (AssignmentOperator)",
+        "data": {
+          "score": 10,
+          "rankReason": "AssignmentOperator weight 10"
+        }
+      },
+      {
+        "ts": "2026-12-21T02:31:10.312Z",
+        "runId": "night-2026-12-20",
+        "type": "checkpoint.saved",
+        "agent": "morrigan",
+        "mutantId": "src/sample/retry.ts:41:48:AssignmentOperator",
+        "message": "hunt step test-written",
+        "data": {
+          "step": "test-written",
+          "testFiles": [
+            "tests/hunt/retry-loop-attempt-counter.test.ts"
+          ],
+          "attempts": 1
+        }
+      },
+      {
+        "ts": "2026-12-21T02:31:39.028Z",
+        "runId": "night-2026-12-20",
+        "type": "checkpoint.saved",
+        "agent": "charon",
+        "mutantId": "src/sample/retry.ts:41:48:AssignmentOperator",
+        "message": "hunt step verified: killed",
+        "data": {
+          "step": "verified",
+          "verdict": "killed"
+        }
+      },
+      {
+        "ts": "2026-12-21T02:31:50.350Z",
+        "runId": "night-2026-12-20",
+        "type": "mutant.killed",
+        "agent": "charon",
+        "mutantId": "src/sample/retry.ts:41:48:AssignmentOperator",
+        "message": "killed",
+        "data": {
+          "evidence": [
+            "mutant run: exit 1",
+            "original run 1/3: exit 0",
+            "original run 2/3: exit 0",
+            "original run 3/3: exit 0",
+            "full suite: exit 0",
+            "Morrigan worktree /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/worktrees/src-sample-retry.ts-41-48-AssignmentOperator-3274af48",
+            "copied tests/hunt/retry-loop-attempt-counter.test.ts from the hunt worktree into the main checkout (uncommitted)",
+            "new tests are not committed; review them before committing"
+          ]
+        }
+      },
+      {
+        "ts": "2026-12-21T02:31:51.039Z",
+        "runId": "night-2026-12-20",
+        "type": "report.written",
+        "agent": "selene",
+        "message": "report /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/report.md",
+        "data": {
+          "sonar": "OK"
+        }
+      },
+      {
+        "ts": "2026-12-21T02:31:51.058Z",
+        "runId": "night-2026-12-20",
+        "type": "run.finished",
+        "agent": "selene",
+        "message": "crew batch: 1 decision(s), 1 mutant(s) processed"
+      },
+      {
+        "ts": "2026-12-21T02:59:41.521Z",
+        "runId": "night-2026-12-20",
+        "type": "agent.message",
+        "agent": "nyx",
+        "message": "crew batch (omega): 0 mutant(s) scheduled of 14 ranked",
+        "data": {
+          "queue": []
+        }
+      },
+      {
+        "ts": "2026-12-21T02:59:42.343Z",
+        "runId": "night-2026-12-20",
+        "type": "report.written",
+        "agent": "selene",
+        "message": "report /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/report.md",
+        "data": {
+          "sonar": "OK"
+        }
+      },
+      {
+        "ts": "2026-12-21T02:59:42.361Z",
+        "runId": "night-2026-12-20",
+        "type": "run.finished",
+        "agent": "selene",
+        "message": "crew batch: 0 decision(s), 0 mutant(s) processed"
+      }
+    ]
+  },
+  "sonar": {
+    "status": "OK",
+    "conditions": [
+      {
+        "metric": "unknown",
+        "operator": "?",
+        "status": "OK",
+        "actualValue": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "unknown",
+        "operator": "?",
+        "status": "OK",
+        "actualValue": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "unknown",
+        "operator": "?",
+        "status": "OK",
+        "actualValue": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "unknown",
+        "operator": "?",
+        "status": "OK",
+        "actualValue": "0.0",
+        "threshold": "3"
+      },
+      {
+        "metric": "unknown",
+        "operator": "?",
+        "status": "OK",
+        "actualValue": "100.0",
+        "threshold": "100"
+      }
+    ],
+    "failing": [],
+    "passing": true,
+    "reason": "SonarCloud reports the quality gate as passing",
+    "fetchedAt": "2026-12-21T02:59:41.523Z"
+  },
+  "budget": {
+    "maxMutants": 1,
+    "huntsStarted": 13,
+    "maxRequestsPerHunt": 20
+  },
+  "artifacts": {
+    "checkpoint": "/home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/checkpoint.json",
+    "report": "/home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/report.md"
+  }
+}
