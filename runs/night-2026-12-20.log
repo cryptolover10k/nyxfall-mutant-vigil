@@ -1,0 +1,156 @@
+[2026-12-20T21:00:00+01:00] vigil step BLOCKED run night-2026-12-20: repo content failed an execution-risk check on this tick; no step was run, no code executed, count remains 0/14. Awaiting Francis confirmation to proceed.
+[2026-12-20T20:23:26+00:00] vigil step run night-2026-12-20
+[2026-12-20T21:27:57+01:00] vigil step BLOCKED run night-2026-12-20: repo content failed an execution-risk check on this tick; no step was run, no code executed, count remains 0/14. Second consecutive blocked tick; awaiting Francis confirmation to proceed.
+Nyxfall Mutant Vigil — run night-2026-12-20
+target /home/hatch/workspace/nyxfall-mutant-vigil (sample fixture — not production code)
+score 81.9% → 83.1% (+1.2 points)
+mutants 14: 1 killed (0 baseline, 1 hunted) · 0 quarantined · 0 rejected · 13 pending
+budget: 1 mutant(s) per run, 20 model request(s) per hunt
+sonar gate OK — SonarCloud reports the quality gate as passing
+report /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/report.md
+dashboard data /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/latest.json
+  src/sample/retry.ts:46:11:ConditionalExpression: killed by charon
+[2026-12-20T20:28:26+00:00] vigil step done run night-2026-12-20
+[2026-12-20T20:58:05+00:00] vigil step run night-2026-12-20
+Nyxfall Mutant Vigil — run night-2026-12-20
+target /home/hatch/workspace/nyxfall-mutant-vigil (sample fixture — not production code)
+score 81.9% → 84.3% (+2.4 points)
+mutants 14: 2 killed (0 baseline, 2 hunted) · 0 quarantined · 0 rejected · 12 pending
+budget: 1 mutant(s) per run, 20 model request(s) per hunt
+sonar gate UNKNOWN (not passing) — could not reach SonarCloud: fetch failed
+report /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/report.md
+dashboard data /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/latest.json
+  src/sample/retry.ts:41:25:EqualityOperator: killed by charon
+[2026-12-20T21:00:44+00:00] vigil step done run night-2026-12-20
+[2026-12-20T21:27:56+00:00] vigil step run night-2026-12-20
+Nyxfall Mutant Vigil — run night-2026-12-20
+target /home/hatch/workspace/nyxfall-mutant-vigil (sample fixture — not production code)
+score 81.9% → 85.5% (+3.6 points)
+mutants 14: 3 killed (0 baseline, 3 hunted) · 0 quarantined · 0 rejected · 11 pending
+budget: 1 mutant(s) per run, 20 model request(s) per hunt
+sonar gate OK — SonarCloud reports the quality gate as passing
+report /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/report.md
+dashboard data /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/latest.json
+  src/sample/pricing.ts:61:31:LogicalOperator: killed by charon
+[2026-12-20T21:29:38+00:00] vigil step done run night-2026-12-20
+[2026-12-20T21:57:50+00:00] vigil step run night-2026-12-20
+Nyxfall Mutant Vigil — run night-2026-12-20
+target /home/hatch/workspace/nyxfall-mutant-vigil (sample fixture — not production code)
+score 81.9% → 86.7% (+4.8 points)
+mutants 14: 4 killed (0 baseline, 4 hunted) · 0 quarantined · 0 rejected · 10 pending
+budget: 1 mutant(s) per run, 20 model request(s) per hunt
+sonar gate UNKNOWN (not passing) — could not reach SonarCloud: fetch failed
+report /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/report.md
+dashboard data /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/latest.json
+  src/sample/retry.ts:35:21:LogicalOperator: killed by charon
+[2026-12-20T21:59:40+00:00] vigil step done run night-2026-12-20
+[2026-12-20T22:29:06+00:00] vigil step run night-2026-12-20
+Nyxfall Mutant Vigil — run night-2026-12-20
+target /home/hatch/workspace/nyxfall-mutant-vigil (sample fixture — not production code)
+score 81.9% → 88.0% (+6.0 points)
+mutants 14: 5 killed (0 baseline, 5 hunted) · 0 quarantined · 0 rejected · 9 pending
+budget: 1 mutant(s) per run, 20 model request(s) per hunt
+sonar gate OK — SonarCloud reports the quality gate as passing
+report /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/report.md
+dashboard data /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/latest.json
+  src/sample/retry.ts:36:20:LogicalOperator: killed by charon
+[2026-12-20T22:31:16+00:00] vigil step done run night-2026-12-20
+[2026-12-20T22:59:32+00:00] vigil step run night-2026-12-20
+Nyxfall Mutant Vigil — run night-2026-12-20
+target /home/hatch/workspace/nyxfall-mutant-vigil (sample fixture — not production code)
+score 81.9% → 89.2% (+7.2 points)
+mutants 14: 6 killed (0 baseline, 6 hunted) · 0 quarantined · 0 rejected · 8 pending
+budget: 1 mutant(s) per run, 20 model request(s) per hunt
+sonar gate UNKNOWN (not passing) — could not reach SonarCloud: fetch failed
+report /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/report.md
+dashboard data /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/latest.json
+  src/sample/retry.ts:46:11:LogicalOperator: killed by charon
+[2026-12-20T23:01:54+00:00] vigil step done run night-2026-12-20
+[2026-12-20T23:28:48+00:00] vigil step run night-2026-12-20
+Nyxfall Mutant Vigil — run night-2026-12-20
+target /home/hatch/workspace/nyxfall-mutant-vigil (sample fixture — not production code)
+score 81.9% → 90.4% (+8.4 points)
+mutants 14: 7 killed (0 baseline, 7 hunted) · 0 quarantined · 0 rejected · 7 pending
+budget: 1 mutant(s) per run, 20 model request(s) per hunt
+sonar gate OK — SonarCloud reports the quality gate as passing
+report /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/report.md
+dashboard data /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/latest.json
+  src/sample/retry.ts:29:17:ArithmeticOperator: killed by charon
+[2026-12-20T23:30:47+00:00] vigil step done run night-2026-12-20
+[2026-12-20T23:58:36+00:00] vigil step run night-2026-12-20
+Nyxfall Mutant Vigil — run night-2026-12-20
+target /home/hatch/workspace/nyxfall-mutant-vigil (sample fixture — not production code)
+score 81.9% → 91.6% (+9.6 points)
+mutants 14: 8 killed (0 baseline, 8 hunted) · 0 quarantined · 0 rejected · 6 pending
+budget: 1 mutant(s) per run, 20 model request(s) per hunt
+sonar gate OK — SonarCloud reports the quality gate as passing
+report /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/report.md
+dashboard data /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/latest.json
+  src/sample/retry.ts:46:43:ArithmeticOperator: killed by charon
+[2026-12-21T00:00:59+00:00] vigil step done run night-2026-12-20
+[2026-12-21T00:28:22+00:00] vigil step run night-2026-12-20
+Nyxfall Mutant Vigil — run night-2026-12-20
+target /home/hatch/workspace/nyxfall-mutant-vigil (sample fixture — not production code)
+score 81.9% → 92.8% (+10.8 points)
+mutants 14: 9 killed (0 baseline, 9 hunted) · 0 quarantined · 0 rejected · 5 pending
+budget: 1 mutant(s) per run, 20 model request(s) per hunt
+sonar gate UNKNOWN (not passing) — could not reach SonarCloud: fetch failed
+report /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/report.md
+dashboard data /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/latest.json
+  src/sample/retry.ts:19:41:BooleanLiteral: killed by charon
+[2026-12-21T00:30:07+00:00] vigil step done run night-2026-12-20
+[2026-12-21T00:58:02+00:00] vigil step run night-2026-12-20
+Nyxfall Mutant Vigil — run night-2026-12-20
+target /home/hatch/workspace/nyxfall-mutant-vigil (sample fixture — not production code)
+score 81.9% → 94.0% (+12.0 points)
+mutants 14: 10 killed (0 baseline, 10 hunted) · 0 quarantined · 0 rejected · 4 pending
+budget: 1 mutant(s) per run, 20 model request(s) per hunt
+sonar gate UNKNOWN (not passing) — could not reach SonarCloud: fetch failed
+report /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/report.md
+dashboard data /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/latest.json
+  src/sample/retry.ts:30:10:MethodExpression: killed by charon
+[2026-12-21T00:59:54+00:00] vigil step done run night-2026-12-20
+[2026-12-21T01:27:57+00:00] vigil step run night-2026-12-20
+Nyxfall Mutant Vigil — run night-2026-12-20
+target /home/hatch/workspace/nyxfall-mutant-vigil (sample fixture — not production code)
+score 81.9% → 95.2% (+13.3 points)
+mutants 14: 11 killed (0 baseline, 11 hunted) · 0 quarantined · 0 rejected · 3 pending
+budget: 1 mutant(s) per run, 20 model request(s) per hunt
+sonar gate OK — SonarCloud reports the quality gate as passing
+report /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/report.md
+dashboard data /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/latest.json
+  src/sample/retry.ts:37:35:ArrowFunction: killed by charon
+[2026-12-21T01:31:29+00:00] vigil step done run night-2026-12-20
+[2026-12-21T01:58:01+00:00] vigil step run night-2026-12-20
+Nyxfall Mutant Vigil — run night-2026-12-20
+target /home/hatch/workspace/nyxfall-mutant-vigil (sample fixture — not production code)
+score 81.9% → 96.4% (+14.5 points)
+mutants 14: 12 killed (0 baseline, 12 hunted) · 0 quarantined · 0 rejected · 2 pending
+budget: 1 mutant(s) per run, 20 model request(s) per hunt
+sonar gate OK — SonarCloud reports the quality gate as passing
+report /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/report.md
+dashboard data /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/latest.json
+  src/sample/retry.ts:37:69:ArrowFunction: killed by charon
+[2026-12-21T02:00:51+00:00] vigil step done run night-2026-12-20
+[2026-12-21T02:29:36+00:00] vigil step run night-2026-12-20
+Nyxfall Mutant Vigil — run night-2026-12-20
+target /home/hatch/workspace/nyxfall-mutant-vigil (sample fixture — not production code)
+score 81.9% → 97.6% (+15.7 points)
+mutants 14: 13 killed (0 baseline, 13 hunted) · 0 quarantined · 0 rejected · 1 pending
+budget: 1 mutant(s) per run, 20 model request(s) per hunt
+sonar gate OK — SonarCloud reports the quality gate as passing
+report /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/report.md
+dashboard data /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/latest.json
+  src/sample/retry.ts:41:48:AssignmentOperator: killed by charon
+[2026-12-21T02:31:51+00:00] vigil step done run night-2026-12-20
+[2026-12-21T02:59:30+00:00] vigil step run night-2026-12-20
+Nyxfall Mutant Vigil — run night-2026-12-20
+target /home/hatch/workspace/nyxfall-mutant-vigil (sample fixture — not production code)
+score 81.9% → 97.6% (+15.7 points)
+mutants 14: 13 killed (0 baseline, 13 hunted) · 0 quarantined · 0 rejected · 1 pending
+budget: 1 mutant(s) per run, 20 model request(s) per hunt
+sonar gate OK — SonarCloud reports the quality gate as passing
+report /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/report.md
+dashboard data /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-20/latest.json
+[2026-12-21T02:59:42+00:00] vigil step done run night-2026-12-20
+[2026-12-21T03:00:19+00:00] FINISHED run night-2026-12-20: 14/14 steps, 13 killed, 1 pending (equivalent BlockStatement heuristic), score 81.9% -> 97.6%, sonar gate OK
