@@ -1,0 +1,164 @@
+{
+  "runId": "night-2026-12-22",
+  "target": "/home/hatch/workspace/nyxfall-mutant-vigil",
+  "sample": false,
+  "generatedAt": "2026-12-22T18:00:54.877Z",
+  "score": {
+    "before": 1,
+    "after": 1,
+    "improvement": 0
+  },
+  "counts": {
+    "pending": 0,
+    "hunting": 0,
+    "killed": 0,
+    "quarantined": 0,
+    "rejected": 0,
+    "total": 0
+  },
+  "agents": [
+    {
+      "name": "nyx",
+      "role": "Stryker batch",
+      "status": "idle",
+      "detail": "0 mutant(s) discovered"
+    },
+    {
+      "name": "hecate",
+      "role": "queue ranking",
+      "status": "done",
+      "detail": "0 pending, 0 hunting"
+    },
+    {
+      "name": "morrigan",
+      "role": "Tirion test author",
+      "status": "done",
+      "detail": "0 hunt(s) started"
+    },
+    {
+      "name": "charon",
+      "role": "verification",
+      "status": "done",
+      "detail": "0 verified kill(s), 0 rejection(s)"
+    },
+    {
+      "name": "selene",
+      "role": "report",
+      "status": "done",
+      "detail": "sonar gate OK"
+    }
+  ],
+  "queue": [],
+  "log": {
+    "events": 5,
+    "tail": [
+      {
+        "ts": "2026-12-22T17:58:07.037Z",
+        "runId": "night-2026-12-22",
+        "type": "run.started",
+        "agent": "nyx",
+        "message": "run night-2026-12-22 against /home/hatch/workspace/nyxfall-mutant-vigil"
+      },
+      {
+        "ts": "2026-12-22T18:00:46.593Z",
+        "runId": "night-2026-12-22",
+        "type": "agent.message",
+        "agent": "nyx",
+        "message": "Stryker batch: 114 mutant(s), 83 baseline kill(s), 0 surviving, 0 not covered, score 100.0%.",
+        "data": {
+          "score": {
+            "total": 114,
+            "killed": 83,
+            "survived": 0,
+            "noCoverage": 0,
+            "notViable": 31,
+            "viable": 83,
+            "score": 1
+          },
+          "reportPath": "/home/hatch/workspace/nyxfall-mutant-vigil/reports/mutation/mutation.json",
+          "skipped": 114
+        }
+      },
+      {
+        "ts": "2026-12-22T18:00:54.143Z",
+        "runId": "night-2026-12-22",
+        "type": "agent.message",
+        "agent": "nyx",
+        "message": "crew batch (omega): 0 mutant(s) scheduled of 0 ranked",
+        "data": {
+          "queue": []
+        }
+      },
+      {
+        "ts": "2026-12-22T18:00:54.864Z",
+        "runId": "night-2026-12-22",
+        "type": "report.written",
+        "agent": "selene",
+        "message": "report /home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-22/report.md",
+        "data": {
+          "sonar": "OK"
+        }
+      },
+      {
+        "ts": "2026-12-22T18:00:54.876Z",
+        "runId": "night-2026-12-22",
+        "type": "run.finished",
+        "agent": "selene",
+        "message": "crew batch: 0 decision(s), 0 mutant(s) processed"
+      }
+    ]
+  },
+  "sonar": {
+    "status": "OK",
+    "conditions": [
+      {
+        "metric": "unknown",
+        "operator": "?",
+        "status": "OK",
+        "actualValue": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "unknown",
+        "operator": "?",
+        "status": "OK",
+        "actualValue": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "unknown",
+        "operator": "?",
+        "status": "OK",
+        "actualValue": "1",
+        "threshold": "1"
+      },
+      {
+        "metric": "unknown",
+        "operator": "?",
+        "status": "OK",
+        "actualValue": "0.0",
+        "threshold": "3"
+      },
+      {
+        "metric": "unknown",
+        "operator": "?",
+        "status": "OK",
+        "actualValue": "100.0",
+        "threshold": "100"
+      }
+    ],
+    "failing": [],
+    "passing": true,
+    "reason": "SonarCloud reports the quality gate as passing",
+    "fetchedAt": "2026-12-22T18:00:54.144Z"
+  },
+  "budget": {
+    "maxMutants": 1,
+    "huntsStarted": 0,
+    "maxRequestsPerHunt": 20
+  },
+  "artifacts": {
+    "checkpoint": "/home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-22/checkpoint.json",
+    "report": "/home/hatch/workspace/nyxfall-mutant-vigil/runs/night-2026-12-22/report.md"
+  }
+}
